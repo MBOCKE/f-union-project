@@ -18,8 +18,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "F-Union Africa Summit 2026",
-  description: "F-Union rassemble talents, entreprises et institutions pour construire l'Afrique de 2026.",
+  title: "F-Union Africa Summit 2027",
+  description: "F-Union rassemble talents, entreprises et institutions pour construire l'Afrique de demain.",
 };
 
 export default function RootLayout({

@@ -1,11 +1,11 @@
 "use client"
 import { useState, useEffect } from "react";
 import { Container } from "@/core/components/Container";
-import { Button } from "@/core/components/Button";
 import heroImage from "@/core/assets/heroImage.png"
 import doualaLogo from "@/core/assets/doualaLogo.png"
 import dateLogo from "@/core/assets/dateLogo.png"
 import passLogo from "@/core/assets/passLogo.png"
+import { NewsletterSignupButton } from "@/features/newsletter/components/NewsletterSignupButton";
 
 
 
@@ -19,7 +19,7 @@ export const HeroSection = () => {
   });
 
   useEffect(() => {
-    const targetDate = new Date(2026, 4, 28, 0, 0, 0);
+    const targetDate = new Date(2027, 4, 14, 0, 0, 0);
 
     const updateCountdown = () => {
       const now = Date.now();
@@ -68,7 +68,7 @@ export const HeroSection = () => {
             F-UNION AFRICA<br />
           </h1>
           <h1 className="text-3xl sm:text-4xl md:text-[4.5rem] font-black mb-8 leading-[1.1] md:leading-[1.05] tracking-tight">
-            SUMMIT 2026
+            SUMMIT 2027
           </h1>
 
           <p className="text-xl md:text-2xl text-[#b39ddb] font-medium mb-4 max-w-lg leading-snug">
@@ -162,8 +162,8 @@ export const HeroSection = () => {
               <img src={dateLogo.src} alt="dateLogo" className="w-full h-full object-cover" />
             </div>
             <div className="font-bold text-sm md:text-lg leading-tight">
-              28 – 30<br />
-              mai 2026
+              14 – 15<br />
+              mai 2027
             </div>
           </div>
 
@@ -173,19 +173,15 @@ export const HeroSection = () => {
               <img src={passLogo.src} alt="passLogo" className="w-full h-full object-cover" />
             </div>
             <div className="font-bold text-sm md:text-lg leading-tight">
-              Pass à partir de<br />
-              5 000 FCFA
+              Tarifs 2027 :<br />
+              bientôt
             </div>
           </div>
 
           <div className="flex items-center justify-start md:justify-end">
-            <Button
-              href="https://billeterie.f-union.org/"
-              variant="white"
-              className="w-full sm:w-auto px-6 py-3 text-xs shadow-md whitespace-nowrap"
-            >
-              Réserver ma place
-            </Button>
+            <NewsletterSignupButton className="inline-flex w-full items-center justify-center whitespace-nowrap rounded-full bg-white px-6 py-3 text-xs font-bold text-summit-purple shadow-md transition-all hover:bg-gray-100 active:scale-95 sm:w-auto">
+              Être informée
+            </NewsletterSignupButton>
           </div>
 
         </div>

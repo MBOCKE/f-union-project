@@ -2,8 +2,8 @@
 import { Container } from "@/core/components/Container";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Button } from "@/core/components/Button";
 import heroImage from "@/core/assets/day1.jpeg";
+import { NewsletterSignupButton } from "@/features/newsletter/components/NewsletterSignupButton";
 
 export const HeroSectionJour1 = () => {
   const router = useRouter();
@@ -17,7 +17,7 @@ export const HeroSectionJour1 = () => {
   });
 
   useEffect(() => {
-    const targetDate = new Date(2026, 4, 28, 0, 0, 0);
+    const targetDate = new Date(2027, 4, 14, 0, 0, 0);
 
     const updateCountdown = () => {
       const now = Date.now();
@@ -152,18 +152,9 @@ export const HeroSectionJour1 = () => {
 
           {/* Button - stays on the right, moves below on mobile */}
           <div className="flex items-center justify-center w-full md:w-auto">
-            <button
-              onClick={() =>
-                window.open(
-                  "https://billeterie.f-union.org/",
-                  "_blank"
-                )
-              }
-              style={{ backgroundColor: "#ffffff", color: "#B150C5" }}
-              className="px-8 py-3 md:px-10 md:py-4 rounded-full font-bold text-sm md:text-base shadow-md hover:bg-gray-100 transition-all hover:scale-105 active:scale-95 inline-flex items-center justify-center whitespace-nowrap w-full md:w-auto"
-            >
-              Réserver ma place
-            </button>
+            <NewsletterSignupButton className="inline-flex w-full items-center justify-center whitespace-nowrap rounded-full bg-white px-8 py-3 text-sm font-bold text-[#B150C5] shadow-md transition-all hover:scale-105 hover:bg-gray-100 active:scale-95 md:w-auto md:px-10 md:py-4">
+              Être informée
+            </NewsletterSignupButton>
           </div>
         </div>
       </Container>

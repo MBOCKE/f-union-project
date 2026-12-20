@@ -2,9 +2,9 @@
 
 import { useState, useEffect } from 'react';
 import { Container } from './Container';
-import { Button } from './Button';
 import Link from 'next/link';
 import Funion_logo from '@/core/assets/LOGO_SVG.svg'
+import { NewsletterSignupButton } from '@/features/newsletter/components/NewsletterSignupButton';
 
 export const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -76,9 +76,9 @@ export const Navbar = () => {
           <div className="flex items-center gap-4">
             {/* Desktop Button*/}
             <div className="hidden lg:block">
-              <Button variant="navy" size="md" href="https://billeterie.f-union.org/" className="rounded-full text-xs font-bold px-6">
-                Reserver ma place
-              </Button>
+              <NewsletterSignupButton className="inline-flex items-center justify-center rounded-full bg-[#151433] px-6 py-2.5 text-xs font-bold text-white transition-all hover:bg-opacity-90 active:scale-95">
+                Être informée
+              </NewsletterSignupButton>
             </div>
 
             {/* Mobile Menu Toggle */}
@@ -176,7 +176,7 @@ export const Navbar = () => {
             {/* Footer / Brand Text */}
             <div className="p-8 mt-auto border-t border-white/10">
               <p className="text-[11px] text-white/60 uppercase tracking-[0.3em] font-bold text-center">
-                © 2026 F-Union. Tous droits réservés.
+                © 2027 F-Union. Tous droits réservés.
               </p>
             </div>
           </div>

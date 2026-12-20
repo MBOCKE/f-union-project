@@ -1,5 +1,6 @@
 "use client"
 import { Container } from "@/core/components/Container";
+import { NewsletterSignupButton } from "@/features/newsletter/components/NewsletterSignupButton";
 import { Button } from "@/core/components/Button";
 import { WhyParticipateCard } from "./WhyParticipateCard";
 import offer1 from "@/core/assets/offer1.jpeg";
@@ -152,12 +153,9 @@ export const MissionSection = () => {
 
       {/* Bottom CTA */}
       <div className="text-center">
-        <button
-          onClick={() => window.open("https://billeterie.f-union.org/", "_blank")}
-          className="px-12 py-5 rounded-full font-bold text-[15px] bg-[#111827] text-white hover:bg-[#1f2937] border-none shadow-lg tracking-wide uppercase"
-        >
-          Reserver ma place
-        </button>
+        <NewsletterSignupButton className="inline-flex rounded-full border-none bg-[#111827] px-12 py-5 text-[15px] font-bold uppercase tracking-wide text-white shadow-lg transition-all hover:bg-[#1f2937] active:scale-95">
+          Être informée
+        </NewsletterSignupButton>
       </div>
     </section>
   );
