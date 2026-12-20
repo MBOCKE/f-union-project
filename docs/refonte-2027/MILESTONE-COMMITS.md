@@ -11,7 +11,7 @@ Les titres ci-dessous sont des propositions. Après chaque commit, ajouter son S
 | Jal. | Fenêtre du PPTX | Périmètre du commit | Titre de commit proposé | Statut / SHA |
 |---|---|---|---|---|
 | 0 — Cadrage | Immédiat | Roadmap, décisions confirmées, skill de passation et registre des commits | `docs: cadrer la refonte du site F-UNION 2027` | Commit `262b2fe`; dates et propriétaires à reconfirmer |
-| 1 — Socle 2027 | 15–18 déc. (la page détaillée indique 7–12 déc.; dates échues) | Accueil et chrome 2027, suppression des tarifs 2026, CTA « Être informée » et formulaire Web3Forms distinct | `feat(site): aligner l'accueil sur l'édition 2027` | Commit `0649b44`; lint/build, revue visuelle et envoi réel à valider avant publication |
+| 1 — Socle 2027 | 15–18 déc. (la page détaillée indique 7–12 déc.; dates échues) | Accueil et chrome 2027, suppression des tarifs 2026, CTA « Être informée » et formulaire Web3Forms distinct | `feat(site): aligner l'accueil sur l'édition 2027` | Commit `0649b44`; compilation/TypeScript OK, build bloqué par contrôle de sécurité Next.js; lint global a des erreurs restantes |
 | 2 — Contacts et offre | 21–23 déc.; page partenaires fin déc.; Early Birds début janv. | Newsletter/outillage décidé, appel intervenantes, page partenaires et prérequis billetterie | `feat(site): ajouter les parcours de contacts 2027` | À cadrer; date à confirmer |
 | 3 — Récit et ouverture | 28 déc.–6 janv. | Manifeste modéré, archive 2026, billetterie prête, Voices/ambassadrices et go/no-go | `feat(site): préparer l'ouverture du Summit 2027` | À cadrer; date à confirmer |
 | 4 — Conversion et mobilisation | Janv.–fév. | Billetterie validée, bénévoles, presse/accréditations, Voices, programme v1 et anglais | `feat(site): lancer les parcours de conversion 2027` | À cadrer; dates à confirmer |
@@ -23,4 +23,12 @@ Les titres ci-dessous sont des propositions. Après chaque commit, ajouter son S
 | SHA | Jalon | Sujet | Vérification | Publication |
 |---|---|---|---|---|
 | `262b2fe` | 0 | Cadrage refonte, roadmap, skills et règles de commits | `git diff --cached --check`; liens relatifs vérifiés | Non poussé |
-| `0649b44` | 1 | Alignement accueil/chrome 2027 et formulaire Web3Forms d'intérêt | Vérifications textuelles et `git diff --check` OK; lint/build indisponibles (Node/npm absent); navigateur local refusé, formulaire non soumis | Non poussé; validations requises avant mise en production |
+| `0649b44` | 1 | Alignement accueil/chrome 2027 et formulaire Web3Forms d'intérêt | Build: compilation, TypeScript et génération des pages réussis, puis arrêt `SecurityFatalError` sur Next.js vulnérable; revue visuelle et soumission Web3Forms non réalisées | Non poussé; validations requises avant mise en production |
+| `476a92a` | 1 — correction qualité | Échapper les apostrophes de la copie du formulaire newsletter | ESLint ciblé sur `NewsletterSignupButton.tsx` réussi | Non poussé |
+
+### Contrôles de dépendances après installation (20 décembre 2026)
+
+- `npm install` n'a pas modifié `package.json` ou `package-lock.json`; il a installé les versions lockées et signalé 15 vulnérabilités (1 critique, 5 hautes, 9 modérées).
+- `npm audit --omit=dev` indique encore 8 vulnérabilités dans l'arbre de production (1 critique, 5 hautes, 2 modérées), dont Next.js 16.4.1 et `cross-spawn`; les avis sont à évaluer avec leurs chemins d'usage, pas à traiter comme preuve d'exploitation du site.
+- `npm audit fix --dry-run` propose des mises à jour compatibles avec les plages actuelles, dont Next.js 16.5.3 et @vercel/blob 2.9.0. Cela ne corrige pas le problème `zod` via @vercel/blob 2.x; npm propose pour celui-ci @vercel/blob 3.0.0 (changement majeur), à traiter séparément après vérification de compatibilité.
+- Aucun correctif de dépendance n'a été appliqué. Un build a compilé et passé TypeScript, puis a été bloqué par le contrôle de sécurité Next.js. Le lint complet reste en échec sur 8 erreurs et 59 avertissements dans le dépôt; le nouveau fichier newsletter passe son lint ciblé.
