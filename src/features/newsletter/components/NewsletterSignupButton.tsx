@@ -170,11 +170,11 @@ export const NewsletterSignupButton = ({
                 >
                   Restez informée.
                   <span className="mt-1 block text-[#D9C5FF]">
-                    L'essentiel, au bon moment.
+                    L&apos;essentiel, au bon moment.
                   </span>
                 </h2>
                 <p className="mt-4 max-w-sm text-sm leading-6 text-white/80">
-                  Recevez les informations sur l'ouverture de la billetterie et
+                  Recevez les informations sur l&apos;ouverture de la billetterie et
                   les actualités du Summit.
                 </p>
               </div>
@@ -207,8 +207,8 @@ export const NewsletterSignupButton = ({
                     Merci pour votre intérêt !
                   </h3>
                   <p className="mt-3 max-w-sm text-sm leading-6 text-gray-600">
-                    Votre demande a été transmise à l'équipe F-UNION. Nous vous
-                    contacterons au sujet de l'ouverture et des actualités
+                    Votre demande a été transmise à l&apos;équipe F-UNION. Nous vous
+                    contacterons au sujet de l&apos;ouverture et des actualités
                     2027.
                   </p>
                   <button
@@ -229,7 +229,7 @@ export const NewsletterSignupButton = ({
                     className="mt-2 text-sm leading-6 text-gray-600"
                   >
                     Laissez-nous vos coordonnées pour recevoir les informations
-                    essentielles sur l'édition 2027.
+                    essentielles sur l&apos;édition 2027.
                   </p>
 
                   <form onSubmit={handleSubmit} className="mt-7 space-y-5">
@@ -278,18 +278,18 @@ export const NewsletterSignupButton = ({
                         className="mt-1 h-4 w-4 shrink-0 accent-[#43206D]"
                       />
                       <span>
-                        J'accepte que F-UNION utilise mon prénom et mon adresse
-                        e-mail pour me contacter au sujet de l'ouverture de la
+                        J&apos;accepte que F-UNION utilise mon prénom et mon adresse
+                        e-mail pour me contacter au sujet de l&apos;ouverture de la
                         billetterie et des actualités 2027.
                       </span>
                     </label>
 
                     <p className="rounded-xl bg-[#F7F3FC] px-4 py-3 text-xs leading-5 text-gray-600">
-                      Vos coordonnées seront transmises à l'équipe F-UNION via
-                      Web3Forms. La newsletter automatisée n'est pas encore en
+                      Vos coordonnées seront transmises à l&apos;équipe F-UNION via
+                      Web3Forms. La newsletter automatisée n&apos;est pas encore en
                       service : ce formulaire ne vous ajoute pas encore à une
-                      liste d'envoi. Vous pourrez demander à ne plus être
-                      contactée en répondant à un message de l'équipe.
+                      liste d&apos;envoi. Vous pourrez demander à ne plus être
+                      contactée en répondant à un message de l&apos;équipe.
                     </p>
 
                     {status === "error" && (
