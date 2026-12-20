@@ -17,8 +17,9 @@ The current UI uses role titles in listing/detail views and in the application s
 ## Immediate context and open verification
 
 - The user asked for a project-specific skill so another agent can take over with context. The skill and reference notes in this folder are that deliverable.
-- The 2027 website refonte plan is in [`docs/refonte-2027/ROADMAP.md`](../../../../docs/refonte-2027/ROADMAP.md), with execution rules in [the refonte skill](../../f-union-2027-refonte/SKILL.md). The roadmap is a proposal; verify approvals and implementation status against current source.
+- The 2027 website refonte plan and commit register are in [`docs/refonte-2027/ROADMAP.md`](../../../../docs/refonte-2027/ROADMAP.md) and [`docs/refonte-2027/MILESTONE-COMMITS.md`](../../../../docs/refonte-2027/MILESTONE-COMMITS.md), with execution rules in [the refonte skill](../../f-union-2027-refonte/SKILL.md). Verify approvals and implementation status against current source.
 - At the 2026-12-20 refonte planning baseline, `git status --short` was clean before the roadmap and skill files were added. The role-title change described above is historical and was not in that baseline; always re-check the live worktree.
 - The earlier handoff note predates the current 2027 refonte request. Its finance-role title change is historical context, not a request to continue that unrelated edit.
+- Planning commit `262b2fe` and first implementation commit `0649b44` were created separately. The implementation is not production-ready until lint/build, visual, Web3Forms, and data-collection-text checks are completed; Node/npm were unavailable in that environment.
 - `FORM-STRUCTURE.md` predates the current recruitment flow in several areas; use it as background only and verify current source.
-- No tests were run for this documentation-only addition. If continuing code work, run the focused lint/build checks appropriate to the change.
+- Run the focused lint/build checks when a Node/npm toolchain is available; there is no test script in `package.json`.

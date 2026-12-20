@@ -25,11 +25,11 @@ Ce document transforme le PPTX `F-UNION 2027 · Site web — La roadmap en une p
 - Remplacer les CTA d'achat par **« Être informée »** et ouvrir un formulaire newsletter distinct, réutilisant le routage Web3Forms existant.
 - Le formulaire newsletter aura un sujet et des champs distincts des candidatures. Il informera explicitement les personnes que leurs coordonnées sont transmises à F-UNION via Web3Forms pour être recontactées au sujet de l'ouverture et des actualités 2027. Web3Forms ne constitue pas encore une liste newsletter ni un double opt-in; l'automatisation et le routage vers l'outil newsletter restent un chantier ultérieur. Faire valider le texte de collecte, la conservation et le traitement des données avant la mise en production.
 
-## État de départ constaté dans le dépôt
+## État initial constaté dans le dépôt (avant le jalon 1)
 
 Le site comporte déjà une page d'accueil construite par sections, une navigation et un pied de page partagés, des pages intervenantes, programme des jours 2 et 3, recrutement, et espace presse alimenté en partie par Notion. Les principales zones de code sont `src/features/landing/`, `src/features/speakers/`, `src/features/programe/`, `src/features/recruitment/`, `src/features/communique/`, `src/core/components/` et `src/app/`.
 
-L'interface et les textes source ne sont pas encore uniformément alignés sur le cycle 2027 : la page d'accueil contient du contenu de projection 2026/Dakar, la navigation et le pied de page affichent encore © 2026, le programme comprend des données de démonstration/masquées, et la page presse réutilise le hero de l'accueil. Les pages programme sont des données locales typées; la presse et les PDFs sont liés à Notion. Ces observations guident les recommandations, mais ne remplacent pas un audit visuel et fonctionnel avant chaque tâche.
+Au cadrage du 20 décembre, l'interface et les textes source n'étaient pas uniformément alignés sur le cycle 2027 : la page d'accueil contenait des références 2026/Dakar, la navigation et le pied de page affichaient © 2026, le programme comprenait des données de démonstration/masquées, et la page presse réutilisait le hero de l'accueil. Le jalon 1 a depuis remplacé les CTA d'achat par le formulaire d'intérêt, retiré les anciens prix de l'accueil et basculé son titre, ses dates, ses métadonnées et le copyright vers 2027 (commit `0649b44`). Les pages programme restent des données locales typées; la presse et les PDFs sont liés à Notion. Ces observations guident les recommandations, mais ne remplacent pas un audit visuel et fonctionnel avant chaque tâche.
 
 ## Phasage recommandé
 
@@ -102,6 +102,8 @@ Les noms et échéances du tableau sont transcrits du PPTX et sont des **proposi
 ## Première tâche recommandée
 
 **Tâche 1 — Socle 2027 et collecte d'intérêt.** Conserver logo/slogans et coordonnées actuels provisoirement; afficher les dates confirmées; supprimer les tarifs 2026; mettre le chiffre de participation en attente de vérification; remplacer les CTA d'achat par « Être informée » ouvrant un formulaire distinct relié au routage Web3Forms existant. Critère de sortie : aucun tarif 2026 ni achat non validé; formulaire accessible, consentement et destination clairement expliqués, envoi testé sans mélanger son sujet/champs avec les candidatures; revue mobile. Vérifier le chiffre avant toute publication.
+
+**État : code livré dans `0649b44`, mais jalon non déclaré terminé.** Lint/build et revue visuelle restent à faire (Node/npm absents de l'environnement); la soumission Web3Forms et la validation du texte de collecte/conservation restent à tester avant mise en production. Le chiffre 400 reste provisoire et n'est pas affiché.
 
 Les commits sont séparés par jalon et recensés dans [`MILESTONE-COMMITS.md`](./MILESTONE-COMMITS.md). Les jalons déjà échus ne sont pas antidatés : leur fenêtre doit être replanifiée avant le push.
 
