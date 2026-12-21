@@ -29,7 +29,7 @@ Les titres ci-dessous sont des propositions. Après chaque commit, ajouter son S
 
 ### Travail du 21 décembre 2026 — commits de la branche `staging`
 
-Les livrables ci-dessous ont été committés séparément sur `staging`, en préparation de leur publication sur `origin/staging`; `main` n'est pas modifiée par ce chantier.
+Les livrables ci-dessous ont été committés séparément et publiés sur `origin/staging`; `main` n'est pas modifiée par ce chantier. Le commit de suivi du registre est `87b064f`.
 
 | Jalon proposé | Périmètre | Vérification locale | État |
 |---|---|---|---|
