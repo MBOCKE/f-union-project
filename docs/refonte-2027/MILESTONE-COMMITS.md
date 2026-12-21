@@ -27,6 +27,16 @@ Les titres ci-dessous sont des propositions. Après chaque commit, ajouter son S
 | `476a92a` | 1 — correction qualité | Échapper les apostrophes de la copie du formulaire newsletter | ESLint ciblé sur `NewsletterSignupButton.tsx` réussi | Non poussé |
 | `23b6531` | Transversal — sécurité dépendances | Mises à jour non majeures du lockfile (Next.js 16.5.3, @vercel/blob 2.9.0, transitive deps) | Build OK; audit réduit aux avis élevés sur zod dans l'arbre Blob 2.x; lint complet reste à corriger | Non poussé |
 
+### Travail du 21 décembre 2026 — validation locale, commits en attente
+
+Les éléments ci-dessous sont présents dans le worktree et ont été validés localement, mais aucun commit n'a encore été créé pour ce travail. L'identité Git est configurée; poursuivre sur la branche `staging` et ne pas pousser ce chantier sur `main`.
+
+| Jalon proposé | Périmètre | Vérification locale | État |
+|---|---|---|---|
+| 0 — Cahier et passation | Cahier des charges, roadmap, skills et cartographie du dépôt | `git diff --check` | À committer sur `staging` |
+| 1 — Accueil et collecte d'intérêt | Compte à rebours, rendez-vous validés, retrait des chiffres/promesses non confirmés, CTA et champs du formulaire, métadonnées, composants et intégration des logos 2027 | `npm run build`; ESLint ciblé sans erreur; revue navigateur bureau/mobile et contraste des logos; l'envoi réel n'a pas été effectué | À committer sur `staging`; clé Web3Forms manquante dans l'environnement testé |
+| Presse | Page dédiée et état Notion indisponible en français; retrait des offres média non confirmées | Inclus dans `npm run build`; revue navigateur; Notion retourne 401 `API token is invalid` | À committer sur `staging`; jeton Notion à corriger par l'équipe |
+
 ### Contrôles de dépendances après installation (20 décembre 2026)
 
 - `npm install` n'a pas modifié `package.json` ou `package-lock.json`; il a installé les versions lockées et signalé 15 vulnérabilités (1 critique, 5 hautes, 9 modérées).

@@ -11,18 +11,18 @@ The content is a mix of local React components, static TypeScript data, and Noti
 | Route | Implementation | Notes |
 | --- | --- | --- |
 | `/` | `src/app/page.tsx` → `src/features/landing/screens/LandingScreen.tsx` | Landing page assembled from feature sections. |
-| `/speakers` | `src/app/speakers/page.tsx` | Speaker listing/profile UI; data and types are under `src/features/speakers/`. |
-| `/programme/jour2` | `src/app/programme/jour2/page.tsx` → `src/features/programe/screens/jour2.tsx` | Programme feature folder is spelled `programe` (one “m” in the middle). |
-| `/programme/jour3` | `src/app/programme/jour3/page.tsx` → `src/features/programe/screens/jour3.tsx` | Shares programme components and data. |
+| `/speakers` | `src/app/speakers/page.tsx` | Currently a 2027 placeholder; do not restore historical speaker profiles until names, bios, and image rights are confirmed. Source data remains under `src/features/speakers/`. |
+| `/programme/jour2` | `src/app/programme/jour2/page.tsx` | Currently a 2027 placeholder until the programme is approved. Legacy implementation/data remain under `src/features/programe/`; do not publish them as 2027 without verification. |
+| `/programme/jour3` | `src/app/programme/jour3/page.tsx` | Currently a 2027 placeholder until the programme is approved. Shares legacy data/components under `src/features/programe/`. |
 | `/recrutement` | `src/app/recrutement/page.tsx` → `src/features/recruitment/components/RecruitmentPage.tsx` | Client-side listing grouped into sections, search, countdown, and application modal. |
 | `/recrutement/[slug]` | `src/app/recrutement/[slug]/page.tsx` → `RecruitmentRolePage.tsx` | Static params come from `recruitmentRoles`; unknown slugs call `notFound()`. |
-| `/communique-presse` | `src/app/communique-presse/page.tsx` | Press content and PDFs sourced from Notion. |
+| `/communique-presse` | `src/app/communique-presse/page.tsx` | Press content and PDFs sourced from Notion; displays a French unavailable state on configuration/API errors and does not display unconfirmed media-partner claims. |
 | `/api/upload` | `src/app/api/upload/route.ts` | Vercel Blob client upload token handler; PDF-only, max 5 MiB. |
 | `/api/download` | `src/app/api/download/route.ts` | Fetches a supplied URL and returns a PDF download. |
 | `/api/notion-pdf` | `src/app/api/notion-pdf/route.ts` | Lists, previews, or downloads press PDFs from Notion. |
 | `/api/programme-pdf` | `src/app/api/programme-pdf/route.ts` | Lists, previews, or downloads programme PDFs from Notion. |
 
-Shared site chrome lives in `src/core/components/` (`Navbar`, `Footer`, `Container`, `Button`, analytics tracker). `src/app/layout.tsx` sets French document language, Geist fonts, metadata, global navigation/footer, and production Google Analytics.
+Shared site chrome lives in `src/core/components/` (`Navbar`, `Footer`, `Container`, `Button`, analytics tracker). The 2027 brand variants live in `src/core/assets/brand/`: the colour logo is used on light navigation backgrounds, the white logo on dark navigation/footer backgrounds, and the black variant remains available for monochrome usage. `src/app/layout.tsx` sets French document language, Geist fonts, metadata, global navigation/footer, and production Google Analytics.
 
 ## Recruitment flow and contracts
 
@@ -50,6 +50,8 @@ Source references these environment-variable names; this list intentionally cont
 | `NEXT_PUBLIC_GA_MEASUREMENT_ID` | Google Analytics configuration. |
 
 The repository ignores `.env*`. Do not print, copy, or commit their contents. Missing integration configuration may affect those features independently of local rendering.
+
+The current local build observed on 2026-12-21 received a Notion 401 (`API token is invalid`). The newsletter-interest dialog's submit path also reports unavailable when `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` is not present. Fix these in the local/deployment environment; do not ask for secret values in chat.
 
 ## Conventions and verification
 

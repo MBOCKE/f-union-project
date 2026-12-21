@@ -107,8 +107,23 @@ Les noms et échéances du tableau sont transcrits du PPTX et sont des **proposi
 
 Les commits sont séparés par jalon et recensés dans [`MILESTONE-COMMITS.md`](./MILESTONE-COMMITS.md). Les jalons déjà échus ne sont pas antidatés : leur fenêtre doit être replanifiée avant le push.
 
+## Intégration du cahier des charges — état constaté le 21 décembre 2026
+
+Le cahier complet est transcrit dans [`CAHIER-DES-CHARGES.md`](./CAHIER-DES-CHARGES.md), avec les 11 chantiers, les exigences transverses, les propositions graphiques, les critères de recette et les informations qui manquent. La skill refonte et la skill de passation imposent désormais sa lecture et distinguent clairement les propositions des décisions approuvées.
+
+Première mise en œuvre vérifiée dans le dépôt :
+
+- Accueil : CTA d'intérêt conservé, compte à rebours calé sur minuit à Douala (UTC+1), rendez-vous affichés aux dates confirmées, et chiffres/activités/intervenantes non validés retirés de la présentation 2027. Les pages programme affichent un état d'attente jusqu'à validation du contenu.
+- Chrome et contenus : description SEO de l'accueil, métadonnées des routes principales, CTA de pied de page et variantes de boutons cohérents avec la palette **provisoire**. Les trois variantes du logo 2027 reçues (couleur/blanc/noir) sont rangées sous `src/core/assets/brand/`; le header et le footer utilisent la version adaptée au contraste. Les logos partenaires restent explicitement présentés comme ceux de 2026.
+- Presse : page dédiée en français, état indisponible clair, plus de propositions de partenariat média non confirmées. La dernière génération a reçu une réponse Notion 401 `API token is invalid`; le jeton doit être réparé par l'équipe, sans le transmettre dans le dépôt ou le chat.
+- Formulaire d'intérêt : champs profil facultatif et consentement présents; parcours testé dans le navigateur sans envoyer de données à Web3Forms. Le formulaire s'arrête explicitement avec « Le formulaire n'est pas disponible » car `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` n'est pas disponible dans l'environnement de l'application testé.
+
+Vérifications au 21 décembre : `npm run build` passe; ESLint ciblé sur les fichiers concernés ne relève **aucune erreur** (27 avertissements, dont images non optimisées et variables inutilisées). La page d'accueil et le message presse ont été vérifiés dans le navigateur. Cela ne valide ni les intégrations externes ni le contenu soumis à approbation. Le formulaire exige encore un test intercepté après configuration de sa clé; aucun envoi réel n'a été effectué.
+
+**Bloqueurs avant publication :** confirmer la palette par la Direction artistique; corriger `NOTION_TOKEN` et confirmer les accès à la page Notion; configurer `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY`; valider le texte de consentement et les obligations de confidentialité; choisir le fournisseur newsletter/double opt-in; confirmer les intervenantes, programme, droits des images/logos, offres partenaires et coordonnées. Les tarifs et achats restent désactivés. Le chiffre 400 n'est pas affiché comme chiffre confirmé.
+
 ## Sources et limites
 
 - Source de cadrage : PPTX court fourni par l'équipe, « F-UNION 2027 · SITE WEB — La roadmap en une page », 8 diapositives.
-- Observation technique : fichiers présents dans le dépôt au 20 décembre 2026; revalider leur contenu et le statut du worktree avant d'intervenir.
+- Sources complémentaires : cahier des charges fourni par l'équipe (16 diapositives); état de code vérifié le 21 décembre 2026.
 - Ce document ne remplace ni les textes validés, ni le planning détaillé, ni les décisions de conformité, ni les tests des services externes.
