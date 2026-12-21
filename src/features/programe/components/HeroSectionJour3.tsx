@@ -80,8 +80,8 @@ export const HeroSectionJour3 = () => {
             style={{ color: "#ffffffff" }}
             className="text-xl md:text-2xl font-medium mb-4 max-w-lg leading-snug"
           >
-            Rejoignez-nous pour la clôture spectaculaire de l'événement et
-            découvrez toutes les opportunités qui s'offrent à vous.
+            Rejoignez-nous pour la clôture spectaculaire de l&apos;événement et
+            découvrez toutes les opportunités qui s&apos;offrent à vous.
           </p>
 
           <p className="text-lg md:text-xl text-white/90 font-medium mb-10 max-w-lg leading-snug">
@@ -154,8 +154,8 @@ export const HeroSectionJour3 = () => {
 
           {/* Button - stays on the right, moves below on mobile */}
           <div className="flex items-center justify-center w-full md:w-auto">
-            <NewsletterSignupButton className="inline-flex w-full items-center justify-center whitespace-nowrap rounded-full bg-white px-8 py-3 text-sm font-bold text-[#B150C5] shadow-md transition-all hover:scale-105 hover:bg-gray-100 active:scale-95 md:w-auto md:px-10 md:py-4">
-              Être informée
+            <NewsletterSignupButton className="inline-flex min-h-12 w-full items-center justify-center whitespace-nowrap rounded-full bg-fu-pink px-7 text-base font-bold text-white shadow-md transition-all hover:scale-105 hover:bg-fu-pink-hover focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-fu-blue active:scale-95 md:w-auto">
+              Être informée de l’ouverture
             </NewsletterSignupButton>
           </div>
         </div>

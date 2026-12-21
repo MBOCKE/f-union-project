@@ -127,13 +127,11 @@ export const PartnersSection = () => {
         </div>
 
         <Container className="relative z-10 text-center flex flex-col items-center justify-center">
-          <h2 className="text-5xl md:text-7xl lg:text-[5.5rem] font-black uppercase text-white leading-[1.1] tracking-tight mb-4">
-            PARTENAIRES
+          <h2 className="text-4xl md:text-6xl lg:text-7xl font-black text-white leading-[1.1] tracking-tight mb-4">
+            Ils nous ont fait confiance en 2026
           </h2>
           <p className="text-xl md:text-[1.75rem] font-medium text-white max-w-4xl px-4 leading-snug">
-            Des organisations engagées aux
-            <br className="hidden md:block" /> côtés de{" "}
-            <span className="font-extrabold">F-UNION</span>
+            Partenaires de l&apos;édition précédente.
           </p>
         </Container>
       </div>
@@ -154,8 +152,8 @@ export const PartnersSection = () => {
 
           {/* Bottom CTA */}
           <div className="text-center">
-            <NewsletterSignupButton className="inline-flex rounded-full border-none bg-gradient-to-l from-[#195277] to-[#2E99DD] px-10 py-3 text-[15px] font-semibold tracking-wide text-white shadow-md transition-all hover:bg-[#126DB1] active:scale-95">
-              Être informée
+            <NewsletterSignupButton className="inline-flex min-h-12 rounded-full border-none bg-fu-pink px-7 text-base font-bold text-white shadow-md transition-all hover:bg-fu-pink-hover focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-fu-blue active:scale-95">
+              Être informée de l’ouverture
             </NewsletterSignupButton>
           </div>
         </Container>

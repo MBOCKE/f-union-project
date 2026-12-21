@@ -1,12 +1,6 @@
-"use client"
 import { Container } from "@/core/components/Container";
 import { NewsletterSignupButton } from "@/features/newsletter/components/NewsletterSignupButton";
-import { Button } from "@/core/components/Button";
 import { WhyParticipateCard } from "./WhyParticipateCard";
-import offer1 from "@/core/assets/offer1.jpeg";
-import day2 from "@/core/assets/day2.jpeg";
-import offer3 from "@/core/assets/offer3.jpeg";
-import day1 from "@/core/assets/day1.jpeg";
 import participate1img from "@/core/assets/participateimg1.png"
 import participate2img from "@/core/assets/participateimg2.jpeg"
 import participate3img from "@/core/assets/participateimg3.jpeg"
@@ -29,7 +23,7 @@ export const MissionSection = () => {
             <WhyParticipateCard
               imageSrc={participate1img.src}
               title="Accéder à un réseau stratégique"
-              description="Rencontrez plus de 600 femmes leaders, entrepreneures et décideuses institutionnelles. Créez des connexions directes avec celles qui font avancer l’Afrique."
+              description="Échangez avec des femmes leaders, entrepreneures et décideuses institutionnelles."
               icon={
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
@@ -42,7 +36,7 @@ export const MissionSection = () => {
             <WhyParticipateCard
               imageSrc={participate2img.src}
               title="Monter en compétences concrètement"
-              description="Workshops business & carrière, coaching personnalisé (The Clinic), mentoring 1:1 : repartez avec des outils immédiatement actionnables."
+              description="Prenez part aux échanges autour du leadership, de l’entrepreneuriat et de la transformation économique."
               icon={
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
@@ -53,7 +47,7 @@ export const MissionSection = () => {
             <WhyParticipateCard
               imageSrc={participate3img.src}
               title="Gagner en visibilité là où tout se joue"
-              description="Studio Pro 360, Power Hub, Investment Showroom : des espaces conçus pour vous montrer, pitcher et exister dans les sphères d’influence."
+              description="Faites connaître vos idées et développez votre réseau au sein d’un rendez-vous panafricain."
               icon={
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
@@ -76,7 +70,9 @@ export const MissionSection = () => {
           </div>
         </div>
 
-        {/* Statistics Row */}
+        <h3 className="mt-12 mb-6 text-center text-sm font-bold uppercase tracking-[0.18em] text-fu-purple">
+          Rendez-vous 2027
+        </h3>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-4 mb-6 mt-6 w-full max-w-5xl mx-auto justify-items-center">
           {/* Stat 1 */}
           <div className="flex items-center gap-5 w-full max-w-[200px]">
@@ -85,8 +81,8 @@ export const MissionSection = () => {
               <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M12 11a4 4 0 100-8 4 4 0 000 8zm-6.5-1a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM17.5 5a2.5 2.5 0 110 5 2.5 2.5 0 010-5zm-5.5 8c-3.59 0-10 1.8-10 5.4V21h20v-2.6c0-3.6-6.41-5.4-10-5.4z" /></svg>
             </div>
             <div className="flex flex-col">
-              <div className="font-serif font-bold text-[2.5rem] leading-none text-[#333] mb-1 ">400</div>
-              <div className="text-[0.65rem] font-medium text-gray-500 tracking-wider uppercase">Participantes</div>
+              <div className="font-serif font-bold text-2xl md:text-[2rem] leading-none text-[#333] mb-1">20 mars</div>
+              <div className="text-[0.65rem] font-medium text-gray-500 tracking-wider uppercase">Paris</div>
             </div>
           </div>
 
@@ -97,8 +93,8 @@ export const MissionSection = () => {
               <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm-9 8h18v-2c0-2.66-5.33-4-9-4s-9 1.34-9 4v2z" /></svg>
             </div>
             <div className="flex flex-col">
-              <div className="font-serif font-bold text-[2.5rem] leading-none text-[#333] mb-1">30</div>
-              <div className="text-[0.65rem] font-medium text-gray-500 tracking-wider uppercase">Intervenantes</div>
+              <div className="font-serif font-bold text-2xl md:text-[2rem] leading-none text-[#333] mb-1">13 mai</div>
+              <div className="text-[0.65rem] font-medium text-gray-500 tracking-wider uppercase">Coffee Talk</div>
             </div>
           </div>
 
@@ -109,8 +105,8 @@ export const MissionSection = () => {
               <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zM5 8V6h14v2H5zM7 12h5v5H7v-5z" /></svg>
             </div>
             <div className="flex flex-col">
-              <div className="font-serif font-bold text-[2.5rem] leading-none text-[#333] mb-1">3</div>
-              <div className="text-[0.65rem] font-medium text-gray-500 tracking-wider uppercase">Jours</div>
+              <div className="font-serif font-bold text-xl md:text-2xl leading-none text-[#333] mb-1">14–15 mai</div>
+              <div className="text-[0.65rem] font-medium text-gray-500 tracking-wider uppercase">Summit 2027</div>
             </div>
           </div>
 
@@ -121,8 +117,8 @@ export const MissionSection = () => {
               <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z" /></svg>
             </div>
             <div className="flex flex-col">
-              <div className="font-serif font-bold text-[2.5rem] leading-none text-[#333] mb-1">1</div>
-              <div className="text-[0.6rem] font-medium text-gray-500 tracking-wider uppercase mb-1 whitespace-nowrap">écosystème<br />stratégique</div>
+              <div className="font-serif font-bold text-2xl md:text-[2rem] leading-none text-[#333] mb-1">Douala</div>
+              <div className="text-[0.6rem] font-medium text-gray-500 tracking-wider uppercase mb-1 whitespace-nowrap">Cameroun</div>
             </div>
           </div>
         </div>
@@ -153,8 +149,8 @@ export const MissionSection = () => {
 
       {/* Bottom CTA */}
       <div className="text-center">
-        <NewsletterSignupButton className="inline-flex rounded-full border-none bg-[#111827] px-12 py-5 text-[15px] font-bold uppercase tracking-wide text-white shadow-lg transition-all hover:bg-[#1f2937] active:scale-95">
-          Être informée
+        <NewsletterSignupButton className="inline-flex min-h-12 rounded-full border-none bg-fu-pink px-7 text-base font-bold text-white shadow-lg transition-all hover:bg-fu-pink-hover focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-fu-blue active:scale-95">
+          Être informée de l’ouverture
         </NewsletterSignupButton>
       </div>
     </section>

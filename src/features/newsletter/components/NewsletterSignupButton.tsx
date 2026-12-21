@@ -12,7 +12,7 @@ type SubmissionStatus = "idle" | "sending" | "success" | "error";
 
 export const NewsletterSignupButton = ({
   className,
-  children = "Être informée",
+  children = "Être informée de l’ouverture",
 }: NewsletterSignupButtonProps) => {
   const [isOpen, setIsOpen] = useState(false);
   const [status, setStatus] = useState<SubmissionStatus>("idle");
@@ -78,6 +78,7 @@ export const NewsletterSignupButton = ({
     const formData = new FormData(event.currentTarget);
     const firstName = String(formData.get("first_name") || "").trim();
     const email = String(formData.get("email") || "").trim();
+    const profile = String(formData.get("profile") || "");
     const payload = new FormData();
     payload.append("access_key", accessKey);
     payload.append("subject", "Intérêt newsletter — F-UNION Africa Summit 2027");
@@ -85,6 +86,7 @@ export const NewsletterSignupButton = ({
     payload.append("form_type", "newsletter_interest_2027");
     payload.append("first_name", firstName);
     payload.append("email", email);
+    payload.append("profile", profile);
     payload.append(
       "consent",
       formData.get("consent") === "on" ? "yes" : "no",
@@ -222,14 +224,14 @@ export const NewsletterSignupButton = ({
               ) : (
                 <>
                   <h3 className="text-2xl font-black text-[#24143A]">
-                    Être informée
+                      Recevez les informations du Summit
                   </h3>
                   <p
                     id="newsletter-dialog-description"
                     className="mt-2 text-sm leading-6 text-gray-600"
                   >
-                    Laissez-nous vos coordonnées pour recevoir les informations
-                    essentielles sur l&apos;édition 2027.
+                    Recevez des informations sur l&apos;ouverture de la
+                    billetterie et les actualités F-UNION 2027.
                   </p>
 
                   <form onSubmit={handleSubmit} className="mt-7 space-y-5">
@@ -238,14 +240,13 @@ export const NewsletterSignupButton = ({
                         htmlFor="newsletter-first-name"
                         className="mb-2 block text-sm font-semibold text-gray-800"
                       >
-                        Prénom
+                        Prénom <span className="font-normal text-gray-500">(facultatif)</span>
                       </label>
                       <input
                         ref={firstNameRef}
                         id="newsletter-first-name"
                         name="first_name"
                         autoComplete="given-name"
-                        required
                         maxLength={100}
                         className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-[#845ec2] focus:ring-2 focus:ring-[#845ec2]/20"
                         placeholder="Votre prénom"
@@ -264,10 +265,38 @@ export const NewsletterSignupButton = ({
                         type="email"
                         autoComplete="email"
                         required
+                        inputMode="email"
                         maxLength={254}
                         className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-[#845ec2] focus:ring-2 focus:ring-[#845ec2]/20"
                         placeholder="vous@exemple.com"
                       />
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="newsletter-profile"
+                        className="mb-2 block text-sm font-semibold text-gray-800"
+                      >
+                        Votre profil <span className="font-normal text-gray-500">(facultatif)</span>
+                      </label>
+                      <select
+                        id="newsletter-profile"
+                        name="profile"
+                        defaultValue=""
+                        className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-900 outline-none transition focus:border-[#845ec2] focus:ring-2 focus:ring-[#845ec2]/20"
+                      >
+                        <option value="">Choisissez votre profil</option>
+                        <option value="dirigeante">Dirigeante</option>
+                        <option value="entrepreneure-professionnelle">
+                          Entrepreneure / professionnelle
+                        </option>
+                        <option value="diaspora">Diaspora</option>
+                        <option value="etudiante-jeune-talent">
+                          Étudiante / jeune talent
+                        </option>
+                        <option value="partenaire">Partenaire</option>
+                        <option value="media">Média</option>
+                      </select>
                     </div>
 
                     <label className="flex items-start gap-3 text-xs leading-5 text-gray-600">
@@ -278,9 +307,10 @@ export const NewsletterSignupButton = ({
                         className="mt-1 h-4 w-4 shrink-0 accent-[#43206D]"
                       />
                       <span>
-                        J&apos;accepte que F-UNION utilise mon prénom et mon adresse
-                        e-mail pour me contacter au sujet de l&apos;ouverture de la
-                        billetterie et des actualités 2027.
+                        J&apos;accepte que F-UNION utilise mon adresse e-mail et,
+                        si renseignés, mon prénom et mon profil pour m&apos;envoyer
+                        les informations relatives au Summit 2027. Je peux
+                        demander à ne plus être contactée à tout moment.
                       </span>
                     </label>
 
@@ -305,7 +335,7 @@ export const NewsletterSignupButton = ({
                     >
                       {status === "sending"
                         ? "Envoi en cours..."
-                        : "M'informer de l'ouverture"}
+                        : "Recevoir les informations"}
                       {status !== "sending" && (
                         <ArrowRight
                           aria-hidden="true"

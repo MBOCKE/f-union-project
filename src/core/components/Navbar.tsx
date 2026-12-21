@@ -3,13 +3,19 @@
 import { useState, useEffect } from 'react';
 import { Container } from './Container';
 import Link from 'next/link';
-import Funion_logo from '@/core/assets/LOGO_SVG.svg'
+import Image from 'next/image';
+import { usePathname } from 'next/navigation';
+import logoColor from '@/core/assets/brand/logo-f-union-2027@4x.png';
+import logoWhite from '@/core/assets/brand/logo-f-union-2027-blanc@4x.png';
 import { NewsletterSignupButton } from '@/features/newsletter/components/NewsletterSignupButton';
 
 export const Navbar = () => {
+  const pathname = usePathname();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isProgrammeOpen, setIsProgrammeOpen] = useState(false);
+  const isDarkBackground = pathname === '/' && !isScrolled;
+  const navigationTextColor = isDarkBackground ? 'text-white/90' : 'text-[#0d1f36]';
 
   const programmeLinks = [
     { href: "/programme/jour2", label: "Jour 2" },
@@ -31,14 +37,20 @@ export const Navbar = () => {
 
   return (
     <>
-      <nav className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 border-b ${isScrolled
-        ? "bg-white/10 backdrop-blur-xl border-white/10 py-3 shadow-lg"
-        : "bg-white/10 backdrop-blur-md border-white/5 py-3"
-        }`}>
+      <nav className={`fixed top-0 left-0 z-50 w-full border-b py-3 transition-all duration-300 ${
+        isDarkBackground
+          ? 'border-white/10 bg-white/10 backdrop-blur-md'
+          : 'border-gray-200 bg-white/90 shadow-lg backdrop-blur-xl'
+      }`}>
 
         <Container className="flex items-center justify-between relative">
           <Link href="/" className="font-bold text-2xl flex items-center gap-2">
-            <img src={Funion_logo.src} alt='F_Union' className="h-12 w-40 object-contain transition-all duration-300" />
+            <Image
+              src={isDarkBackground ? logoWhite : logoColor}
+              alt="F-UNION Africa Summit 2027"
+              preload
+              className="h-12 w-40 object-contain transition-all duration-300"
+            />
           </Link>
 
           {/* Desktop Menu */}
@@ -48,7 +60,7 @@ export const Navbar = () => {
               onMouseEnter={() => setIsProgrammeOpen(true)}
               onMouseLeave={() => setIsProgrammeOpen(false)}
             >
-              <Link href="#programme" className={`${isScrolled ? "text-[#0d1f36]" : "text-white/90"} inline-flex items-center gap-2 hover:text-gray-600 transition-colors uppercase tracking-wide`}>Programme
+              <Link href="#programme" className={`${navigationTextColor} inline-flex items-center gap-2 hover:text-gray-600 transition-colors uppercase tracking-wide`}>Programme
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                   <polyline points="6 9 12 15 18 9"></polyline>
                 </svg>
@@ -67,24 +79,26 @@ export const Navbar = () => {
               </div>
             </div>
 
-            <Link href="/speakers" className={`${isScrolled ? "text-[#0d1f36]" : "text-white/90"} hover:text-gray-600 transition-colors uppercase tracking-wide`}>Intervenant(e)s</Link>
-            <Link href="/recrutement" className={`${isScrolled ? "text-[#0d1f36]" : "text-white/90"} hover:text-gray-600 transition-colors uppercase tracking-wide`}>Rejoignez-Nous</Link>
-            <Link href="#contact" className={`${isScrolled ? "text-[#0d1f36]" : "text-white/90"} hover:text-gray-600 transition-colors uppercase tracking-wide`}>Contact</Link>
-            <Link href="/communique-presse" className={`${isScrolled ? "text-[#0d1f36]" : "text-white/90"} hover:text-gray-600 transition-colors uppercase tracking-wide`}>Presse</Link>
+            <Link href="/speakers" className={`${navigationTextColor} hover:text-gray-600 transition-colors uppercase tracking-wide`}>Intervenant(e)s</Link>
+            <Link href="/recrutement" className={`${navigationTextColor} hover:text-gray-600 transition-colors uppercase tracking-wide`}>Rejoignez-Nous</Link>
+            <Link href="#contact" className={`${navigationTextColor} hover:text-gray-600 transition-colors uppercase tracking-wide`}>Contact</Link>
+            <Link href="/communique-presse" className={`${navigationTextColor} hover:text-gray-600 transition-colors uppercase tracking-wide`}>Presse</Link>
           </div>
 
           <div className="flex items-center gap-4">
             {/* Desktop Button*/}
             <div className="hidden lg:block">
-              <NewsletterSignupButton className="inline-flex items-center justify-center rounded-full bg-[#151433] px-6 py-2.5 text-xs font-bold text-white transition-all hover:bg-opacity-90 active:scale-95">
-                Être informée
+              <NewsletterSignupButton className="inline-flex min-h-12 items-center justify-center rounded-full bg-fu-pink px-7 text-base font-bold text-white transition-all hover:bg-fu-pink-hover focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-fu-blue active:scale-95">
+                Être informée de l’ouverture
               </NewsletterSignupButton>
             </div>
 
             {/* Mobile Menu Toggle */}
             <div className="lg:hidden">
               <button
-                className="flex items-center p-2 text-white/90 hover:text-white transition-colors focus:outline-none"
+                className={`flex items-center p-2 transition-colors focus:outline-none ${
+                  isDarkBackground ? 'text-white/90 hover:text-white' : 'text-fu-navy hover:text-fu-purple'
+                }`}
                 onClick={toggleMobileMenu}
                 aria-label="Toggle menu"
               >
@@ -112,7 +126,13 @@ export const Navbar = () => {
           <div className="flex flex-col h-full">
             {/* Header with Close Button */}
             <div className="flex items-center justify-between p-6 border-b border-white/10">
-              <img src={Funion_logo.src} alt='F_Union' className='h-8 w-24 object-contain transition-all duration-300' />
+              <Image
+                src={logoWhite}
+                alt="F-UNION Africa Summit 2027"
+                width={869}
+                height={297}
+                className="h-8 w-24 object-contain transition-all duration-300"
+              />
               <button
                 onClick={toggleMobileMenu}
                 className="text-white/70 hover:text-white transition-colors p-2 bg-white/5 rounded-full"

@@ -1,45 +1,65 @@
 import React from 'react';
 import Link from 'next/link';
 
-interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: 'purple' | 'blue' | 'red' | 'white' | 'outline' | 'navy';
+type ButtonVariant = 'purple' | 'blue' | 'red' | 'white' | 'outline' | 'navy';
+
+type ButtonSharedProps = {
+  variant?: ButtonVariant;
   size?: 'sm' | 'md' | 'lg';
-  href?: string;
-  target?: string;
-  rel?: string;
-}
+  className?: string;
+  children?: React.ReactNode;
+};
 
-export const Button = ({
-  children,
-  variant = 'purple',
-  size = 'md',
-  className = '',
-  href,
-  target,
-  rel,
-  ...props
-}: ButtonProps) => {
+type ButtonLinkProps = ButtonSharedProps &
+  Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, 'className' | 'children' | 'href'> & {
+    href: string;
+  };
 
-  const baseStyles = "rounded-full font-bold transition-all active:scale-95 inline-flex items-center justify-center";
+type NativeButtonProps = ButtonSharedProps &
+  Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'className' | 'children'> & {
+    href?: undefined;
+  };
 
-  const variants = {
-    purple: "bg-summit-purple text-white hover:bg-opacity-90",
-    blue: "bg-summit-blue text-white hover:bg-opacity-90",
+type ButtonProps = ButtonLinkProps | NativeButtonProps;
+
+export const Button = (props: ButtonProps) => {
+  const {
+    children,
+    variant = 'purple',
+    size = 'md',
+    className = '',
+  } = props;
+
+  const baseStyles = "inline-flex min-h-12 items-center justify-center rounded-full font-bold transition-all active:scale-95 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-fu-blue disabled:cursor-not-allowed disabled:opacity-60";
+
+  const variants: Record<ButtonVariant, string> = {
+    purple: "bg-fu-pink text-white hover:bg-fu-pink-hover",
+    blue: "border-2 border-fu-pink bg-white text-fu-pink hover:bg-[#FDE6F2]",
     red: "bg-summit-red text-white hover:bg-opacity-90",
-    white: "bg-white text-summit-purple hover:bg-gray-100",
-    outline: "border-2 border-white text-white hover:bg-white hover:text-summit-purple",
-    navy: "bg-[#151433] text-white hover:bg-opacity-90"
+    white: "bg-white text-fu-pink hover:bg-[#FDE6F2]",
+    outline: "border-2 border-white text-white hover:bg-white hover:text-fu-pink",
+    navy: "bg-fu-navy text-white hover:bg-fu-purple",
   };
 
   const sizes = {
-    sm: "px-4 py-1.5 text-sm",
-    md: "px-8 py-2.5 text-base",
-    lg: "px-10 py-3 text-lg"
+    sm: "min-h-11 px-4 py-1.5 text-sm",
+    md: "px-7 py-2.5 text-base",
+    lg: "px-7 py-3 text-base",
   };
 
   const combinedClassName = `${baseStyles} ${variants[variant]} ${sizes[size]} ${className}`;
 
-  if (href) {
+  if ("href" in props && props.href !== undefined) {
+    const {
+      href,
+      target,
+      rel,
+      children: linkChildren,
+      variant: _variant,
+      size: _size,
+      className: _className,
+      ...linkProps
+    } = props;
     const isExternal = href.startsWith('http') || href.startsWith('mailto:');
     if (isExternal) {
       return (
@@ -48,9 +68,9 @@ export const Button = ({
           className={combinedClassName} 
           target={target || '_blank'} 
           rel={rel || 'noopener noreferrer'}
-          {...(props as any)}
+          {...linkProps}
         >
-          {children}
+          {linkChildren}
         </a>
       );
     }
@@ -60,19 +80,27 @@ export const Button = ({
         className={combinedClassName} 
         target={target} 
         rel={rel}
-        {...(props as any)}
+        {...linkProps}
       >
-        {children}
+        {linkChildren}
       </Link>
     );
   }
 
+  const {
+    children: buttonChildren,
+    variant: _variant,
+    size: _size,
+    className: _className,
+    ...buttonProps
+  } = props;
+
   return (
     <button
       className={combinedClassName}
-      {...props}
+      {...buttonProps}
     >
-      {children}
+      {buttonChildren}
     </button>
   );
 };

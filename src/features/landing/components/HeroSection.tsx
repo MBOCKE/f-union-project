@@ -10,43 +10,23 @@ import { NewsletterSignupButton } from "@/features/newsletter/components/Newslet
 
 
 export const HeroSection = () => {
-
-  const [countdown, setCountdown] = useState({
-    days: 0,
-    hours: 0,
-    minutes: 0,
-    seconds: 0,
-  });
+  const [currentTime, setCurrentTime] = useState<number | null>(null);
 
   useEffect(() => {
-    const targetDate = new Date(2027, 4, 14, 0, 0, 0);
-
-    const updateCountdown = () => {
-      const now = Date.now();
-      const diff = targetDate.getTime() - now;
-
-      if (diff <= 0) {
-        setCountdown({ days: 0, hours: 0, minutes: 0, seconds: 0 });
-        return;
-      }
-
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hours = Math.floor(
-        (diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
-      );
-      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
-
-      setCountdown({ days, hours, minutes, seconds });
-    };
-
-    updateCountdown();
-    const interval = window.setInterval(updateCountdown, 1000);
+    const updateTime = () => setCurrentTime(Date.now());
+    updateTime();
+    const interval = window.setInterval(updateTime, 1000);
     return () => window.clearInterval(interval);
   }, []);
 
-  const pad = (value: number) => String(value).padStart(2, "0");
-
+  const summitStart = Date.UTC(2027, 4, 13, 23);
+  const summitEnd = Date.UTC(2027, 4, 15, 23);
+  const isSummitLive =
+    currentTime !== null && currentTime >= summitStart && currentTime < summitEnd;
+  const countdownDays =
+    currentTime !== null && currentTime < summitStart
+      ? Math.ceil((summitStart - currentTime) / (1000 * 60 * 60 * 24))
+      : null;
 
   return (
     <section className="relative min-h-[70vh] flex flex-col pb-16 bg-summit-dark overflow-hidden">
@@ -80,63 +60,19 @@ export const HeroSection = () => {
             <span className="text-[#b39ddb] font-bold">féminin.</span>
           </p>
 
-          {/*
-          <div className="flex items-center justify-start gap-4 md:gap-8 lg:gap-12">
-              
-            <div className="flex items-center flex-col gap-1">
-              <div className="flex items-center justify-center shrink-0">
-                <h3 className="text-2xl md:text-3xl lg:text-4xl font-bold">
-                  {String(countdown.days).padStart(2, "0")}
-                </h3>
-              </div>
-              <div className="font-bold text-sm md:text-base lg:text-lg leading-tight">
-                jours
-              </div>
-            </div>
-
-            <div className="text-3xl md:text-4xl lg:text-5xl font-light">:</div>
-
-              
-            <div className="flex items-center flex-col gap-1">
-              <div className="flex items-center justify-center shrink-0">
-                <h3 className="text-2xl md:text-3xl lg:text-4xl font-bold">
-                  {pad(countdown.hours)}
-                </h3>
-              </div>
-              <div className="font-bold text-sm md:text-base lg:text-lg leading-tight">
-                Heures
-              </div>
-            </div>
-
-            <div className="text-3xl md:text-4xl lg:text-5xl font-light">:</div>
-
-              
-            <div className="flex items-center flex-col gap-1">
-              <div className="flex items-center justify-center shrink-0">
-                <h3 className="text-2xl md:text-3xl lg:text-4xl font-bold">
-                  {pad(countdown.minutes)}
-                </h3>
-              </div>
-              <div className="font-bold text-sm md:text-base lg:text-lg leading-tight">
-                Minutes
-              </div>
-            </div>
-
-            <div className="text-3xl md:text-4xl lg:text-5xl font-light">:</div>
-
-              
-            <div className="flex items-center flex-col gap-1">
-              <div className="flex items-center justify-center shrink-0">
-                <h3 className="text-2xl md:text-3xl lg:text-4xl font-bold">
-                  {pad(countdown.seconds)}
-                </h3>
-              </div>
-              <div className="font-bold text-sm md:text-base lg:text-lg leading-tight">
-                Secondes
-              </div>
-            </div>
+          <div className="mb-8" aria-live="polite">
+            {isSummitLive ? (
+              <span className="inline-flex min-h-11 items-center gap-2 rounded-full bg-fu-pink px-5 text-sm font-bold uppercase tracking-wider text-white">
+                <span className="h-2 w-2 animate-pulse rounded-full bg-white" />
+                En direct
+              </span>
+            ) : countdownDays !== null ? (
+              <p className="text-sm font-bold uppercase tracking-[0.16em] text-white/90">
+                Le Summit commence dans{" "}
+                <span className="text-[#D9C5FF]">{countdownDays} jours</span>
+              </p>
+            ) : null}
           </div>
-          */}
 
         </div>
       </Container>
@@ -179,8 +115,8 @@ export const HeroSection = () => {
           </div>
 
           <div className="flex items-center justify-start md:justify-end">
-            <NewsletterSignupButton className="inline-flex w-full items-center justify-center whitespace-nowrap rounded-full bg-white px-6 py-3 text-xs font-bold text-summit-purple shadow-md transition-all hover:bg-gray-100 active:scale-95 sm:w-auto">
-              Être informée
+            <NewsletterSignupButton className="inline-flex min-h-12 w-full items-center justify-center whitespace-nowrap rounded-full bg-fu-pink px-7 text-base font-bold text-white shadow-md transition-all hover:bg-fu-pink-hover focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-fu-blue active:scale-95 sm:w-auto">
+              Être informée de l’ouverture
             </NewsletterSignupButton>
           </div>
 

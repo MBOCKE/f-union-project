@@ -32,8 +32,8 @@ export const OffersSection = () => {
             Les formules et les conditions de vente seront publiées après leur
             validation. Aucune offre 2026 n&apos;est proposée pour le Summit 2027.
           </p>
-          <NewsletterSignupButton className="mt-8 inline-flex rounded-full bg-[#2D0A54] px-9 py-4 text-sm font-bold text-white shadow-lg transition-all hover:bg-[#43206D] active:scale-95">
-            Être informée
+          <NewsletterSignupButton className="mt-8 inline-flex min-h-12 rounded-full bg-fu-pink px-7 text-base font-bold text-white shadow-lg transition-all hover:bg-fu-pink-hover focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-fu-blue active:scale-95">
+            Être informée de l’ouverture
           </NewsletterSignupButton>
         </Container>
       </div>
