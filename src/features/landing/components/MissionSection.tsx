@@ -149,7 +149,10 @@ export const MissionSection = () => {
 
       {/* Bottom CTA */}
       <div className="text-center">
-        <NewsletterSignupButton variant="purple" className="w-full sm:w-auto">
+        <NewsletterSignupButton
+          variant="purple"
+          className="w-fit max-w-full whitespace-nowrap px-5 sm:px-7"
+        >
           Être informée de l’ouverture
         </NewsletterSignupButton>
       </div>

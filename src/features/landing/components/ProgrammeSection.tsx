@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Container } from "@/core/components/Container";
+import dotMap from "@/core/assets/Dot Map.png";
 import day1 from "@/core/assets/day1.jpeg";
 import day2 from "@/core/assets/day2.jpeg";
 import day3 from "@/core/assets/day 3.jpeg";
@@ -116,8 +117,15 @@ const FlipCard = ({ event }: { event: ProgrammeEvent }) => {
 
 export const ProgrammeSection = () => (
   <section id="programme" className="bg-white">
-    <div className="bg-fu-navy py-16 text-white md:py-20">
-      <Container className="text-center">
+    <div className="relative overflow-hidden bg-fu-navy py-16 text-white md:py-20">
+      <div className="absolute inset-0 z-0 opacity-30">
+        <img
+          src={dotMap.src}
+          alt=""
+          className="h-full w-full scale-125 object-cover object-center mix-blend-overlay md:scale-100"
+        />
+      </div>
+      <Container className="relative z-10 text-center">
         <h2 className="text-4xl font-black tracking-tight md:text-6xl">
           Les rendez-vous 2027
         </h2>
