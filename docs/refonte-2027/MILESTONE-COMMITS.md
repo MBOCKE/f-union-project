@@ -38,6 +38,12 @@ Les livrables ci-dessous ont été committés séparément et publiés sur `orig
 | Presse | Page dédiée et état Notion indisponible en français; retrait des offres média non confirmées | Inclus dans `npm run build`; revue navigateur; Notion retourne 401 `API token is invalid` | Commit `e980248`; jeton Notion à corriger par l'équipe |
 | Accueil responsive et masquage temporaire | Boutons et formulaire adaptés aux petits écrans, compte à rebours jusqu'aux secondes, cartes programme interactives, bénéfices bénévoles restaurés, sections/routes non prêtes masquées; photos non vérifiées retirées de « Pourquoi participer ? » | `npm run build`; ESLint ciblé : 0 erreur, 15 avertissements; `git diff --check`; routes `/`, `/speakers`, `/programme/jour2` et `/programme/jour3` répondent 200. Revue visuelle multi-viewport non réalisée (automatisation navigateur indisponible); Notion renvoie 401 au build. | Commit `7ef9200`, publié sur `origin/staging`; `main` inchangée |
 
+### Ajustements UI du 23 décembre 2026 — branche `staging`
+
+| Périmètre | Vérification locale | État |
+|---|---|---|
+| Variante secondaire de la navbar avec survol primaire; compte à rebours séparé par deux-points; étiquettes d'archive conservées dans le code mais masquées visuellement; photos de « Pourquoi participer ? » restaurées sur staging | `npm run build`; ESLint ciblé : 0 erreur, 13 avertissements; `git diff --check`; contrôle navigateur Playwright à 1440 px et 375 px, zéro débordement horizontal, quatre images chargées, modal mobile défilable; styles de survol vérifiés. Notion renvoie toujours 401 au build. | Commit `ef5faf3`, publié sur `origin/staging`; droits, provenance et crédits photo restent à confirmer avant production. |
+
 ### Contrôles de dépendances après installation (20 décembre 2026)
 
 - `npm install` n'a pas modifié `package.json` ou `package-lock.json`; il a installé les versions lockées et signalé 15 vulnérabilités (1 critique, 5 hautes, 9 modérées).
