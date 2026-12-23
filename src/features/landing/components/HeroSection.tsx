@@ -1,5 +1,5 @@
 "use client"
-import { useState, useEffect } from "react";
+import { Fragment, useState, useEffect } from "react";
 import { Container } from "@/core/components/Container";
 import heroImage from "@/core/assets/heroImage.png"
 import doualaLogo from "@/core/assets/doualaLogo.png"
@@ -90,20 +90,27 @@ export const HeroSection = () => {
                 <div
                   role="timer"
                   aria-label="Compte à rebours avant le début du Summit"
-                  className="mt-3 grid max-w-lg grid-cols-4 gap-2 sm:gap-3"
+                  className="mt-3 flex max-w-lg items-start gap-1 sm:gap-3"
                 >
-                  {countdownParts.map(({ label, value }) => (
-                    <div
-                      key={label}
-                      className="min-w-0 rounded-xl border border-white/15 bg-white/10 px-2 py-2 text-center backdrop-blur-sm sm:px-3"
-                    >
-                      <div className="text-xl font-black tabular-nums text-[#D9C5FF] sm:text-3xl">
-                        {String(value).padStart(2, "0")}
+                  {countdownParts.map(({ label, value }, index) => (
+                    <Fragment key={label}>
+                      {index > 0 && (
+                        <span
+                          aria-hidden="true"
+                          className="pt-1 text-xl font-black leading-none text-[#D9C5FF] sm:text-3xl"
+                        >
+                          :
+                        </span>
+                      )}
+                      <div className="min-w-0 flex-1 text-center">
+                        <div className="text-xl font-black tabular-nums text-[#D9C5FF] sm:text-3xl">
+                          {String(value).padStart(2, "0")}
+                        </div>
+                        <div className="text-[10px] font-bold uppercase tracking-wide text-white/75 sm:text-xs">
+                          {label}
+                        </div>
                       </div>
-                      <div className="text-[10px] font-bold uppercase tracking-wide text-white/75 sm:text-xs">
-                        {label}
-                      </div>
-                    </div>
+                    </Fragment>
                   ))}
                 </div>
               </div>

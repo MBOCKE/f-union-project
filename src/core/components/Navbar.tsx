@@ -58,7 +58,7 @@ export const Navbar = () => {
           <div className="flex items-center gap-4">
             {/* Desktop Button*/}
             <div className="hidden lg:block">
-              <NewsletterSignupButton variant="purple">
+              <NewsletterSignupButton variant="pinkOutline">
                 Être informée de l’ouverture
               </NewsletterSignupButton>
             </div>

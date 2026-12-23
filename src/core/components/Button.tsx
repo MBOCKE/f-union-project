@@ -1,7 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 
-export type ButtonVariant = 'purple' | 'blue' | 'red' | 'white' | 'outline' | 'navy';
+export type ButtonVariant = 'purple' | 'blue' | 'pinkOutline' | 'red' | 'white' | 'outline' | 'navy';
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
 type ButtonSharedProps = {
@@ -35,6 +35,7 @@ const baseStyles =
 const variants: Record<ButtonVariant, string> = {
   purple: "bg-fu-pink text-white hover:bg-fu-pink-hover",
   blue: "border-2 border-fu-pink bg-white text-fu-pink hover:bg-[#FDE6F2]",
+  pinkOutline: "border-2 border-fu-pink bg-white text-fu-pink hover:bg-fu-pink hover:text-white",
   red: "bg-summit-red text-white hover:bg-opacity-90",
   white: "bg-white text-fu-pink hover:bg-[#FDE6F2]",
   outline: "border-2 border-white text-white hover:bg-white hover:text-fu-pink",

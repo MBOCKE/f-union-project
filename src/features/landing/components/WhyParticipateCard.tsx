@@ -3,7 +3,7 @@
 import { ReactNode } from "react";
 
 interface WhyParticipateCardProps {
-  imageSrc?: string;
+  imageSrc: string;
   title: string;
   description: string;
   icon?: ReactNode;
@@ -12,16 +12,14 @@ interface WhyParticipateCardProps {
 export const WhyParticipateCard = ({ imageSrc, title, description, icon }: WhyParticipateCardProps) => {
   return (
     <div className="flex flex-col bg-[#010617] rounded-[2rem] overflow-hidden shadow-2xl transition-all duration-300 hover:scale-[1.02] group">
-      {imageSrc && (
-        <div className="relative aspect-[16/9] w-full overflow-hidden">
-          <img
-            src={imageSrc}
-            alt={title}
-            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
-          />
-          <div className="absolute inset-0 bg-black/10" />
-        </div>
-      )}
+      <div className="relative aspect-[16/9] w-full overflow-hidden">
+        <img
+          src={imageSrc}
+          alt={title}
+          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+        />
+        <div className="absolute inset-0 bg-black/10" />
+      </div>
 
       {/* Content Area */}
       <div className="p-4 md:p-5 flex flex-col gap-3">

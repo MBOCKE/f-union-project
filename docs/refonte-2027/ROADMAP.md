@@ -131,8 +131,9 @@ Vérifications au 21 décembre : `npm run build` passe; ESLint ciblé sur les fi
 ## Arbitrages UI et contenus en attente
 
 - Les rendez-vous 2027 sont les cartes principales du programme : Paris le 20 mars, Coffee Talk le 13 mai, Summit à Douala les 14–15 mai. Le compte à rebours affiche jours, heures, minutes et secondes jusqu'à minuit à Douala (UTC+1), sans inventer une heure de début distincte.
-- Les photos de cartes réutilisées proviennent de l'édition 2026 et doivent être signalées comme images d'archives. Les copies et horaires 2026 ne doivent pas être présentés comme des faits 2027.
-- Les photos non vérifiées de la section « Pourquoi participer ? » ne sont pas rendues sur l'accueil tant que leur édition et leurs droits ne sont pas confirmés; les textes des cartes sont conservés.
+- Les photos de cartes réutilisées proviennent de l'édition 2026; la mention d'archive est conservée pour les lecteurs d'écran et dans le code, mais n'est pas affichée visuellement à la demande de l'équipe. Les copies et horaires 2026 ne doivent pas être présentés comme des faits 2027.
+- Les photos de la section « Pourquoi participer ? » sont restaurées sur `staging` à la demande de l'équipe. Leur provenance, leurs droits et leurs crédits restent à confirmer avant toute publication de production.
+- Le compte à rebours utilise des deux-points entre les unités, sans cartes encadrées. La CTA de la navbar suit le secondaire du cahier des charges (fond blanc, bordure et texte roses) et passe au primaire rose au survol.
 - Les tarifs restent en attente : ne pas afficher la section d'offres ni le résumé « tarifs bientôt » sur l'accueil, et ne pas activer d'achat.
 - Masquer la section intervenantes et les logos partenaires 2026 de l'accueil, ainsi que les liens de navigation vers les contenus détaillés non validés. Les routes `/speakers`, `/programme/jour2` et `/programme/jour3` restent accessibles avec un message neutre temporaire plutôt qu'un 404.
 - Le contenu détaillé des anciennes éditions reste conservé dans les sources de programme et d'intervenantes existantes et dans l'historique Git; ne pas le supprimer ni le rendre dans les pages 2027. Les droits des textes, photos et logos ainsi que les anciennes routes devront être inventoriés avant la future section « Éditions précédentes ».

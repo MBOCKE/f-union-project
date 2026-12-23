@@ -66,7 +66,7 @@ const FlipCard = ({ event }: { event: ProgrammeEvent }) => {
             className="h-full w-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-black/20" />
-          <span className="absolute left-5 top-5 rounded-full bg-black/65 px-3 py-2 text-xs font-bold text-white backdrop-blur-sm">
+          <span className="sr-only">
             Image d’archive · 2026
           </span>
           <div className="absolute inset-x-0 bottom-0 p-6 text-left sm:p-8">
@@ -125,9 +125,7 @@ export const ProgrammeSection = () => (
           Trois temps forts à Paris et à Douala. Les informations pratiques
           seront précisées au fur et à mesure de leur validation.
         </p>
-        <p className="mx-auto mt-4 max-w-3xl text-sm font-medium text-white/70">
-          Les photos présentées sont des images d’archives de l’édition 2026.
-        </p>
+        {/* Les photos présentées sont des images d’archives de l’édition 2026. */}
       </Container>
     </div>
 
