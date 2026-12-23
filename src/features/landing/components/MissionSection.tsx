@@ -73,7 +73,7 @@ export const MissionSection = () => {
         <h3 className="mt-12 mb-6 text-center text-sm font-bold uppercase tracking-[0.18em] text-fu-purple">
           Rendez-vous 2027
         </h3>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-4 mb-6 mt-6 w-full max-w-5xl mx-auto justify-items-center">
+        <div className="grid grid-cols-1 min-[375px]:grid-cols-2 md:grid-cols-4 gap-8 md:gap-4 mb-6 mt-6 w-full max-w-5xl mx-auto justify-items-center">
           {/* Stat 1 */}
           <div className="flex items-center gap-5 w-full max-w-[200px]">
             <div className="w-12 h-12 md:w-[72px] md:h-[72px] rounded-full bg-[#2998e3] text-white flex items-center justify-center shrink-0">
