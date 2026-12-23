@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Container } from "@/core/components/Container";
+import { NewsletterSignupButton } from "@/features/newsletter/components/NewsletterSignupButton";
 import dotMap from "@/core/assets/Dot Map.png";
 import day1 from "@/core/assets/day1.jpeg";
 import day2 from "@/core/assets/day2.jpeg";
@@ -44,21 +45,41 @@ const events: ProgrammeEvent[] = [
 ];
 
 const FlipCard = ({ event }: { event: ProgrammeEvent }) => {
+  const cardRef = useRef<HTMLDivElement>(null);
   const [isFlipped, setIsFlipped] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
+  const isBackFaceVisible = isFlipped || isHovered;
+
+  useEffect(() => {
+    const desktopBreakpoint = window.matchMedia("(min-width: 64rem)");
+    const syncHoverState = (event: MediaQueryListEvent) => {
+      setIsHovered(
+        event.matches && Boolean(cardRef.current?.matches(":hover")),
+      );
+    };
+
+    desktopBreakpoint.addEventListener("change", syncHoverState);
+    return () =>
+      desktopBreakpoint.removeEventListener("change", syncHoverState);
+  }, []);
 
   return (
-    <button
-      type="button"
-      aria-pressed={isFlipped}
-      aria-label={`${event.title}, ${event.date} — ${isFlipped ? "masquer" : "afficher"} les détails`}
-      onClick={() => setIsFlipped((flipped) => !flipped)}
-      className="group relative block h-[420px] w-full [perspective:2000px] focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-fu-pink sm:h-[460px]"
+    <div
+      ref={cardRef}
+      className="group relative block h-[420px] w-full [perspective:2000px] sm:h-[460px]"
+      onMouseEnter={() => {
+        if (window.matchMedia("(min-width: 64rem)").matches) {
+          setIsHovered(true);
+        }
+      }}
+      onMouseLeave={() => setIsHovered(false)}
     >
       <div
         className={`relative h-full w-full rounded-[2rem] [transform-style:preserve-3d] motion-reduce:transition-none ${isFlipped ? "[transform:rotateY(180deg)]" : ""} transition-transform duration-700 lg:group-hover:[transform:rotateY(180deg)]`}
       >
         <div
-          aria-hidden={isFlipped}
+          aria-hidden={isBackFaceVisible}
+          inert={isBackFaceVisible}
           className="absolute inset-0 overflow-hidden rounded-[2rem] bg-fu-navy shadow-2xl [backface-visibility:hidden]"
         >
           <img
@@ -78,10 +99,18 @@ const FlipCard = ({ event }: { event: ProgrammeEvent }) => {
               {event.title}
             </h3>
           </div>
+          <button
+            type="button"
+            aria-pressed={isBackFaceVisible}
+            aria-label={`${event.title}, ${event.date} — afficher les détails`}
+            onClick={() => setIsFlipped(true)}
+            className="absolute inset-0 z-10 cursor-pointer rounded-[2rem] bg-transparent focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-fu-pink"
+          />
         </div>
 
         <div
-          aria-hidden={!isFlipped}
+          aria-hidden={!isBackFaceVisible}
+          inert={!isBackFaceVisible}
           className="absolute inset-0 flex flex-col overflow-hidden rounded-[2rem] bg-fu-navy p-6 text-left text-white shadow-2xl [backface-visibility:hidden] [transform:rotateY(180deg)] sm:p-8"
         >
           <img
@@ -105,13 +134,27 @@ const FlipCard = ({ event }: { event: ProgrammeEvent }) => {
             <p className="mt-6 text-base leading-7 text-white/90">
               {event.details}
             </p>
+            <NewsletterSignupButton
+              size="sm"
+              className="relative z-20 mt-6 w-fit max-w-full whitespace-nowrap"
+              onOpen={() => setIsFlipped(true)}
+            >
+              Être informée de l’ouverture
+            </NewsletterSignupButton>
             <span className="mt-auto pt-6 text-sm font-bold text-white/70 lg:hidden">
               Cliquez ou appuyez pour revenir
             </span>
           </div>
+          <button
+            type="button"
+            aria-pressed={isBackFaceVisible}
+            aria-label={`${event.title}, ${event.date} — masquer les détails`}
+            onClick={() => setIsFlipped(false)}
+            className="absolute inset-0 z-10 cursor-pointer rounded-[2rem] bg-transparent focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-fu-pink"
+          />
         </div>
       </div>
-    </button>
+    </div>
   );
 };
 

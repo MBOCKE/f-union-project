@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { ArrowRight, CheckCircle2, Mail, X } from "lucide-react";
 import {
   getButtonClassName,
@@ -13,6 +14,7 @@ interface NewsletterSignupButtonProps {
   variant?: ButtonVariant;
   size?: ButtonSize;
   children?: React.ReactNode;
+  onOpen?: () => void;
 }
 
 type SubmissionStatus = "idle" | "sending" | "success" | "error";
@@ -22,6 +24,7 @@ export const NewsletterSignupButton = ({
   variant = "purple",
   size = "md",
   children = "Être informée de l’ouverture",
+  onOpen,
 }: NewsletterSignupButtonProps) => {
   const [isOpen, setIsOpen] = useState(false);
   const [status, setStatus] = useState<SubmissionStatus>("idle");
@@ -142,13 +145,15 @@ export const NewsletterSignupButton = ({
         onClick={() => {
           setStatus("idle");
           setErrorMessage("");
+          onOpen?.();
           setIsOpen(true);
         }}
       >
         {children}
       </button>
 
-      {isOpen && (
+      {isOpen &&
+        createPortal(
         <div
           className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-[#090513]/75 p-2 backdrop-blur-md sm:p-4"
           onClick={closeDialog}
@@ -364,8 +369,9 @@ export const NewsletterSignupButton = ({
                 )}
               </div>
           </div>
-        </div>
-      )}
+        </div>,
+          document.body,
+        )}
     </>
   );
 };
