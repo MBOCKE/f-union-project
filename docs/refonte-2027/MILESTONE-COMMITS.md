@@ -43,6 +43,7 @@ Les livrables ci-dessous ont été committés séparément et publiés sur `orig
 | Périmètre | Vérification locale | État |
 |---|---|---|
 | Variante secondaire de la navbar avec survol primaire; compte à rebours séparé par deux-points; étiquettes d'archive conservées dans le code mais masquées visuellement; photos de « Pourquoi participer ? » restaurées sur staging | `npm run build`; ESLint ciblé : 0 erreur, 13 avertissements; `git diff --check`; contrôle navigateur Playwright à 1440 px et 375 px, zéro débordement horizontal, quatre images chargées, modal mobile défilable; styles de survol vérifiés. Notion renvoie toujours 401 au build. | Commit `ef5faf3`, publié sur `origin/staging`; droits, provenance et crédits photo restent à confirmer avant production. |
+| CTA « Être informée » réduit sur mobile sans retour à la ligne; carte d'Afrique en points ajoutée au bandeau du programme | `npm run build`; ESLint ciblé : 0 erreur, 3 avertissements `<img>` dans `ProgrammeSection`; `git diff --check`; contrôle Playwright à 375 px : CTA 269 × 48 px sur une ligne, carte chargée à 30 % d'opacité, aucune largeur horizontale supplémentaire. Notion renvoie toujours 401 au build. | Commit `87a49f3` sur `staging`. |
 
 ### Contrôles de dépendances après installation (20 décembre 2026)
 
