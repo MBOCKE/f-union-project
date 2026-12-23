@@ -2,8 +2,8 @@
 import { Container } from "@/core/components/Container";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Button } from "@/core/components/Button";
 import heroImage from "@/core/assets/day 3.jpeg";
+import { NewsletterSignupButton } from "@/features/newsletter/components/NewsletterSignupButton";
 
 export const HeroSectionJour3 = () => {
   const router = useRouter();
@@ -17,7 +17,7 @@ export const HeroSectionJour3 = () => {
   });
 
   useEffect(() => {
-    const targetDate = new Date(2026, 4, 28, 0, 0, 0);
+    const targetDate = new Date(2027, 4, 14, 0, 0, 0);
 
     const updateCountdown = () => {
       const now = Date.now();
@@ -80,8 +80,8 @@ export const HeroSectionJour3 = () => {
             style={{ color: "#ffffffff" }}
             className="text-xl md:text-2xl font-medium mb-4 max-w-lg leading-snug"
           >
-            Rejoignez-nous pour la clôture spectaculaire de l'événement et
-            découvrez toutes les opportunités qui s'offrent à vous.
+            Rejoignez-nous pour la clôture spectaculaire de l&apos;événement et
+            découvrez toutes les opportunités qui s&apos;offrent à vous.
           </p>
 
           <p className="text-lg md:text-xl text-white/90 font-medium mb-10 max-w-lg leading-snug">
@@ -154,18 +154,9 @@ export const HeroSectionJour3 = () => {
 
           {/* Button - stays on the right, moves below on mobile */}
           <div className="flex items-center justify-center w-full md:w-auto">
-            <button
-              onClick={() =>
-                window.open(
-                  "https://billeterie.f-union.org/",
-                  "_blank"
-                )
-              }
-              style={{ backgroundColor: "#ffffff", color: "#B150C5" }}
-              className="px-8 py-3 md:px-10 md:py-4 rounded-full font-bold text-sm md:text-base shadow-md hover:bg-gray-100 transition-all hover:scale-105 active:scale-95 inline-flex items-center justify-center whitespace-nowrap w-full md:w-auto"
-            >
-              Réserver ma place
-            </button>
+            <NewsletterSignupButton className="inline-flex min-h-12 w-full items-center justify-center whitespace-nowrap rounded-full bg-fu-pink px-7 text-base font-bold text-white shadow-md transition-all hover:scale-105 hover:bg-fu-pink-hover focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-fu-blue active:scale-95 md:w-auto">
+              Être informée de l’ouverture
+            </NewsletterSignupButton>
           </div>
         </div>
       </Container>

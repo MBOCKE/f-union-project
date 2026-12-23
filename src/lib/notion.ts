@@ -14,7 +14,15 @@ export interface CommuniqueContent {
   header: string;
   paragraphs: string[];
   hasPdf: boolean;
+  unavailable: boolean;
 }
+
+const unavailableCommunique: CommuniqueContent = {
+  header: 'Dossier de presse 2027',
+  paragraphs: [],
+  hasPdf: false,
+  unavailable: true,
+};
 
 const getHeadingText = (block: BlockObjectResponse): string | null => {
   switch (block.type) {
@@ -30,9 +38,11 @@ const getHeadingText = (block: BlockObjectResponse): string | null => {
 };
 
 export async function getCommuniqueContent(): Promise<CommuniqueContent> {
-  if (!NOTION_PAGE_ID) {
-    console.error("Missing NOTION_PAGE_ID");
-    return { header: 'Communiqué de Presse F-UNION AFRICA 2026', paragraphs: ['Content missing. Setup Notion integration.'], hasPdf: false };
+  if (!NOTION_TOKEN || !NOTION_PAGE_ID) {
+    console.error(
+      'Notion press content is not configured. Check NOTION_TOKEN and NOTION_PAGE_ID.',
+    );
+    return unavailableCommunique;
   }
 
   try {
@@ -74,11 +84,13 @@ export async function getCommuniqueContent(): Promise<CommuniqueContent> {
     return {
       header,
       paragraphs,
-      hasPdf
+      hasPdf,
+      unavailable: false,
     };
   } catch (error) {
-    console.error("Error fetching from Notion:", error);
-    return { header: 'Communiqué de Presse F-UNION AFRICA 2026', paragraphs: ['Failed to load content.'], hasPdf: false };
+    const message = error instanceof Error ? error.message : 'Unknown error';
+    console.error(`Notion press content request failed: ${message}`);
+    return unavailableCommunique;
   }
 }
 

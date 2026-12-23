@@ -9,21 +9,15 @@ interface WhyParticipateCardProps {
   icon?: ReactNode;
 }
 
-/**
- * A premium card component designed for the "Why Participate" section.
- * Features a top-aligned image and a dark-themed content area with an icon.
- */
 export const WhyParticipateCard = ({ imageSrc, title, description, icon }: WhyParticipateCardProps) => {
   return (
     <div className="flex flex-col bg-[#010617] rounded-[2rem] overflow-hidden shadow-2xl transition-all duration-300 hover:scale-[1.02] group">
-      {/* Top Image Section */}
-      <div className="w-full aspect-[16/9] overflow-hidden relative">
-        <img 
-          src={imageSrc} 
-          alt={title} 
-          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+      <div className="relative aspect-[16/9] w-full overflow-hidden">
+        <img
+          src={imageSrc}
+          alt={title}
+          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
         />
-        {/* Subtle overlay to enhance image contrast with the dark card body */}
         <div className="absolute inset-0 bg-black/10" />
       </div>
 

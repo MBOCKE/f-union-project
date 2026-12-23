@@ -1,52 +1,48 @@
 "use client"
-import { useState, useEffect } from "react";
+import { Fragment, useState, useEffect } from "react";
 import { Container } from "@/core/components/Container";
-import { Button } from "@/core/components/Button";
 import heroImage from "@/core/assets/heroImage.png"
 import doualaLogo from "@/core/assets/doualaLogo.png"
 import dateLogo from "@/core/assets/dateLogo.png"
-import passLogo from "@/core/assets/passLogo.png"
+import { NewsletterSignupButton } from "@/features/newsletter/components/NewsletterSignupButton";
 
 
 
 export const HeroSection = () => {
-
-  const [countdown, setCountdown] = useState({
-    days: 0,
-    hours: 0,
-    minutes: 0,
-    seconds: 0,
-  });
+  const [currentTime, setCurrentTime] = useState<number | null>(null);
 
   useEffect(() => {
-    const targetDate = new Date(2026, 4, 28, 0, 0, 0);
-
-    const updateCountdown = () => {
-      const now = Date.now();
-      const diff = targetDate.getTime() - now;
-
-      if (diff <= 0) {
-        setCountdown({ days: 0, hours: 0, minutes: 0, seconds: 0 });
-        return;
-      }
-
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hours = Math.floor(
-        (diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
-      );
-      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
-
-      setCountdown({ days, hours, minutes, seconds });
-    };
-
-    updateCountdown();
-    const interval = window.setInterval(updateCountdown, 1000);
+    const updateTime = () => setCurrentTime(Date.now());
+    updateTime();
+    const interval = window.setInterval(updateTime, 1000);
     return () => window.clearInterval(interval);
   }, []);
 
-  const pad = (value: number) => String(value).padStart(2, "0");
-
+  const summitStart = Date.UTC(2027, 4, 13, 23);
+  const summitEnd = Date.UTC(2027, 4, 15, 23);
+  const isSummitLive =
+    currentTime !== null && currentTime >= summitStart && currentTime < summitEnd;
+  const countdownParts =
+    currentTime !== null && currentTime < summitStart
+      ? [
+          {
+            label: "jours",
+            value: Math.floor((summitStart - currentTime) / 86_400_000),
+          },
+          {
+            label: "heures",
+            value: Math.floor(((summitStart - currentTime) % 86_400_000) / 3_600_000),
+          },
+          {
+            label: "minutes",
+            value: Math.floor(((summitStart - currentTime) % 3_600_000) / 60_000),
+          },
+          {
+            label: "secondes",
+            value: Math.floor(((summitStart - currentTime) % 60_000) / 1000),
+          },
+        ]
+      : null;
 
   return (
     <section className="relative min-h-[70vh] flex flex-col pb-16 bg-summit-dark overflow-hidden">
@@ -68,7 +64,7 @@ export const HeroSection = () => {
             F-UNION AFRICA<br />
           </h1>
           <h1 className="text-3xl sm:text-4xl md:text-[4.5rem] font-black mb-8 leading-[1.1] md:leading-[1.05] tracking-tight">
-            SUMMIT 2026
+            SUMMIT 2027
           </h1>
 
           <p className="text-xl md:text-2xl text-[#b39ddb] font-medium mb-4 max-w-lg leading-snug">
@@ -80,70 +76,53 @@ export const HeroSection = () => {
             <span className="text-[#b39ddb] font-bold">féminin.</span>
           </p>
 
-          {/*
-          <div className="flex items-center justify-start gap-4 md:gap-8 lg:gap-12">
-              
-            <div className="flex items-center flex-col gap-1">
-              <div className="flex items-center justify-center shrink-0">
-                <h3 className="text-2xl md:text-3xl lg:text-4xl font-bold">
-                  {String(countdown.days).padStart(2, "0")}
-                </h3>
+          <div className="mb-8">
+            {isSummitLive ? (
+              <span role="status" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-fu-pink px-5 text-sm font-bold uppercase tracking-wider text-white">
+                <span className="h-2 w-2 animate-pulse rounded-full bg-white" />
+                En direct
+              </span>
+            ) : countdownParts ? (
+              <div>
+                <p className="text-sm font-bold uppercase tracking-[0.16em] text-white/90">
+                  Le Summit commence dans
+                </p>
+                <div
+                  role="timer"
+                  aria-label="Compte à rebours avant le début du Summit"
+                  className="mt-3 flex max-w-lg items-start gap-1 sm:gap-3"
+                >
+                  {countdownParts.map(({ label, value }, index) => (
+                    <Fragment key={label}>
+                      {index > 0 && (
+                        <span
+                          aria-hidden="true"
+                          className="pt-1 text-xl font-black leading-none text-[#D9C5FF] sm:text-3xl"
+                        >
+                          :
+                        </span>
+                      )}
+                      <div className="min-w-0 flex-1 text-center">
+                        <div className="text-xl font-black tabular-nums text-[#D9C5FF] sm:text-3xl">
+                          {String(value).padStart(2, "0")}
+                        </div>
+                        <div className="text-[10px] font-bold uppercase tracking-wide text-white/75 sm:text-xs">
+                          {label}
+                        </div>
+                      </div>
+                    </Fragment>
+                  ))}
+                </div>
               </div>
-              <div className="font-bold text-sm md:text-base lg:text-lg leading-tight">
-                jours
-              </div>
-            </div>
-
-            <div className="text-3xl md:text-4xl lg:text-5xl font-light">:</div>
-
-              
-            <div className="flex items-center flex-col gap-1">
-              <div className="flex items-center justify-center shrink-0">
-                <h3 className="text-2xl md:text-3xl lg:text-4xl font-bold">
-                  {pad(countdown.hours)}
-                </h3>
-              </div>
-              <div className="font-bold text-sm md:text-base lg:text-lg leading-tight">
-                Heures
-              </div>
-            </div>
-
-            <div className="text-3xl md:text-4xl lg:text-5xl font-light">:</div>
-
-              
-            <div className="flex items-center flex-col gap-1">
-              <div className="flex items-center justify-center shrink-0">
-                <h3 className="text-2xl md:text-3xl lg:text-4xl font-bold">
-                  {pad(countdown.minutes)}
-                </h3>
-              </div>
-              <div className="font-bold text-sm md:text-base lg:text-lg leading-tight">
-                Minutes
-              </div>
-            </div>
-
-            <div className="text-3xl md:text-4xl lg:text-5xl font-light">:</div>
-
-              
-            <div className="flex items-center flex-col gap-1">
-              <div className="flex items-center justify-center shrink-0">
-                <h3 className="text-2xl md:text-3xl lg:text-4xl font-bold">
-                  {pad(countdown.seconds)}
-                </h3>
-              </div>
-              <div className="font-bold text-sm md:text-base lg:text-lg leading-tight">
-                Secondes
-              </div>
-            </div>
+            ) : null}
           </div>
-          */}
 
         </div>
       </Container>
 
 
       <Container className="relative z-20 mt-auto">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-white items-center">
+        <div className="grid grid-cols-2 gap-6 text-white md:grid-cols-3">
 
           {/* Location */}
           <div className="flex items-center gap-4">
@@ -162,30 +141,15 @@ export const HeroSection = () => {
               <img src={dateLogo.src} alt="dateLogo" className="w-full h-full object-cover" />
             </div>
             <div className="font-bold text-sm md:text-lg leading-tight">
-              28 – 30<br />
-              mai 2026
+              14 – 15<br />
+              mai 2027
             </div>
           </div>
 
-          {/* Price Info */}
-          <div className="flex items-center gap-4">
-            <div className="w-8 h-8 flex items-center justify-center shrink-0">
-              <img src={passLogo.src} alt="passLogo" className="w-full h-full object-cover" />
-            </div>
-            <div className="font-bold text-sm md:text-lg leading-tight">
-              Pass à partir de<br />
-              5 000 FCFA
-            </div>
-          </div>
-
-          <div className="flex items-center justify-start md:justify-end">
-            <Button
-              href="https://billeterie.f-union.org/"
-              variant="white"
-              className="w-full sm:w-auto px-6 py-3 text-xs shadow-md whitespace-nowrap"
-            >
-              Réserver ma place
-            </Button>
+          <div className="col-span-2 flex items-center justify-center md:col-span-1 md:justify-end">
+            <NewsletterSignupButton variant="purple" className="w-full md:w-auto">
+              Être informée de l’ouverture
+            </NewsletterSignupButton>
           </div>
 
         </div>

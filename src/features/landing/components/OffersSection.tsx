@@ -1,117 +1,40 @@
-"use client"
+"use client";
+
 import { Container } from "@/core/components/Container";
-import { SectionHeading } from "@/core/components/SectionHeading";
-import { OfferCard } from "./OfferCard";
-import offer1 from "@/core/assets/offer1.jpeg";
-import offer2 from "@/core/assets/offer2.jpeg";
-import offer3 from "@/core/assets/offer3.jpeg";
-import offer4 from "@/core/assets/offer4.jpeg";
-import offer5 from "@/core/assets/offer5.jpeg";
 import dotMap from "@/core/assets/Dot Map.png";
+import { NewsletterSignupButton } from "@/features/newsletter/components/NewsletterSignupButton";
 
 export const OffersSection = () => {
-  const offers = [
-    {
-      title: "Pass Next Gen",
-      price: "5 000",
-      imageUrl: offer2.src,
-      variant: 'nextgen' as const,
-      features: [
-        "Étudiantes et jeunes diplômées.", // Idéal pour
-        "Accès panels & plénières",
-        "Accès ateliers standards",
-        "Networking"
-      ],
-    },
-    {
-      title: "Pass Talent", // Displayed as TALENT / STARTUP
-      price: "15 000",
-      variant: 'startup' as const,
-      imageUrl: offer3.src,
-      features: [
-        "Entrepreneures et professionnelles", // Idéal pour
-        "Accès panels & ateliers",
-        "Accès networking qualifié",
-        "Accès opportunités investisseurs"
-      ],
-    },
-    {
-      title: "Pass VIP",
-      price: "35 000",
-      variant: 'vip' as const,
-      imageUrl: offer5.src,
-      features: [
-        "Dirigeantes, décideuses, partenaires", // Idéal pour
-        "Accès lounge VIP",
-        "Tables rondes exclusives",
-        "Networking premium",
-        "Accès prioritaire"
-      ],
-    },
-
-  ];
-
   return (
     <section id="pass" className="bg-white">
-      {/* Header Section */}
-      <div className="bg-[#da291c] text-white py-20 relative overflow-hidden bg-gradient-to-r from-[#da291c] to-[#a61c12]">
+      <div className="relative overflow-hidden bg-gradient-to-r from-[#da291c] to-[#a61c12] py-20 text-white">
         <div className="absolute inset-0 z-0 opacity-40">
-          <img src={dotMap.src} alt="" className="w-full h-full object-cover md:object-contain object-center scale-150 md:scale-100 mix-blend-overlay" />
+          <img
+            src={dotMap.src}
+            alt=""
+            className="h-full w-full scale-150 object-cover object-center mix-blend-overlay md:scale-100 md:object-contain"
+          />
         </div>
 
-        <Container className="relative z-10 text-center flex flex-col items-center justify-center">
-          <h2 className="text-5xl md:text-7xl lg:text-[5.5rem] font-black mb-6 tracking-tight drop-shadow-md">
-            CHOISISSEZ VOTRE PASS
+        <Container className="relative z-10 flex flex-col items-center justify-center text-center">
+          <h2 className="mb-6 text-4xl font-black tracking-tight drop-shadow-md sm:text-5xl md:text-7xl">
+            TARIFS 2027 : BIENTÔT
           </h2>
-          <p className="text-2xl md:text-3xl font-medium text-white mb-4">
-            Trois façons de vivre l'expérience <span className="font-black">F-UNION</span>
+          <p className="mb-4 text-xl font-medium text-white md:text-3xl">
+            Inscrivez-vous pour être informée de l&apos;ouverture.
           </p>
         </Container>
       </div>
 
-      {/* Cards Section */}
-      <div className="py-20">
-        <Container className="flex flex-col items-center">
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl w-full items-stretch">
-
-
-            <div className="flex flex-col gap-6">
-
-              <div className="w-full h-64 rounded-[2rem] overflow-hidden bg-[#e5e7eb] relative">
-                <div className="absolute inset-0 flex items-center justify-center text-gray-500 font-bold text-xs">
-                  < img src={offer1.src} alt="offer 1" className="w-full h-full object-cover" />
-                </div>
-              </div>
-
-
-              <div className="w-full flex-1">
-                <OfferCard {...offers[0]} />
-              </div>
-            </div>
-
-
-            <div className="flex flex-col gap-6">
-
-              <div className="w-full flex-1">
-                <OfferCard {...offers[1]} />
-              </div>
-
-
-              <div className="w-full h-64 rounded-[2rem] overflow-hidden bg-[#e5e7eb] relative">
-                <div className="absolute inset-0 flex items-center justify-center text-gray-500 font-bold text-xs">
-                  < img src={offer4.src} alt="offer 4" className="w-full h-full object-cover" />
-                </div>
-              </div>
-            </div>
-
-            <div className="flex flex-col">
-              <div className="w-full h-full">
-                <OfferCard {...offers[2]} />
-              </div>
-            </div>
-
-          </div>
+      <div className="py-16">
+        <Container className="flex flex-col items-center text-center">
+          <p className="max-w-2xl text-lg leading-8 text-gray-600">
+            Les formules et les conditions de vente seront publiées après leur
+            validation. Aucune offre 2026 n&apos;est proposée pour le Summit 2027.
+          </p>
+          <NewsletterSignupButton className="mt-8 inline-flex min-h-12 rounded-full bg-fu-pink px-7 text-base font-bold text-white shadow-lg transition-all hover:bg-fu-pink-hover focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-fu-blue active:scale-95">
+            Être informée de l’ouverture
+          </NewsletterSignupButton>
         </Container>
       </div>
     </section>

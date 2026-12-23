@@ -1,6 +1,7 @@
 "use client";
 
 import { Container } from "@/core/components/Container";
+import { NewsletterSignupButton } from "@/features/newsletter/components/NewsletterSignupButton";
 import dotMap from "@/core/assets/Dot Map.png";
 import adekeLogo from "@/core/assets/ADEKE group.jpeg";
 import genukaLogo from "@/core/assets/genuka.png";
@@ -16,7 +17,6 @@ import citLogo from "@/core/assets/CIT logo L.jpg.jpeg";
 import feminineLogo from "@/core/assets/feminine.jpg";
 import essecLogo from "@/core/assets/ESSEC.jpg";
 import cameroonCeoLogo from "@/core/assets/cameroun-ceo.png";
-import { Button } from "@/core/components/Button";
 
 
 const categories = [
@@ -127,13 +127,11 @@ export const PartnersSection = () => {
         </div>
 
         <Container className="relative z-10 text-center flex flex-col items-center justify-center">
-          <h2 className="text-5xl md:text-7xl lg:text-[5.5rem] font-black uppercase text-white leading-[1.1] tracking-tight mb-4">
-            PARTENAIRES
+          <h2 className="text-4xl md:text-6xl lg:text-7xl font-black text-white leading-[1.1] tracking-tight mb-4">
+            Ils nous ont fait confiance en 2026
           </h2>
           <p className="text-xl md:text-[1.75rem] font-medium text-white max-w-4xl px-4 leading-snug">
-            Des organisations engagées aux
-            <br className="hidden md:block" /> côtés de{" "}
-            <span className="font-extrabold">F-UNION</span>
+            Partenaires de l&apos;édition précédente.
           </p>
         </Container>
       </div>
@@ -154,13 +152,9 @@ export const PartnersSection = () => {
 
           {/* Bottom CTA */}
           <div className="text-center">
-            <Button
-              variant="blue"
-              className="px-10 py-3 rounded-full font-semibold text-[15px] bg-gradient-to-l from-[#195277] to-[#2E99DD] text-white hover:bg-[#126DB1] border-none shadow-md tracking-wide"
-              onClick={() => window.location.href = 'https://billeterie.f-union.org/'}
-            >
-              Reserver ma place
-            </Button>
+            <NewsletterSignupButton className="inline-flex min-h-12 rounded-full border-none bg-fu-pink px-7 text-base font-bold text-white shadow-md transition-all hover:bg-fu-pink-hover focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-fu-blue active:scale-95">
+              Être informée de l’ouverture
+            </NewsletterSignupButton>
           </div>
         </Container>
       </div>
