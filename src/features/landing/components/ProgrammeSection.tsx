@@ -105,7 +105,7 @@ const FlipCard = ({ event }: { event: ProgrammeEvent }) => {
             <p className="mt-6 text-base leading-7 text-white/90">
               {event.details}
             </p>
-            <span className="mt-auto pt-6 text-sm font-bold text-white/70">
+            <span className="mt-auto pt-6 text-sm font-bold text-white/70 lg:hidden">
               Cliquez ou appuyez pour revenir
             </span>
           </div>
