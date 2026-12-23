@@ -136,14 +136,11 @@ const FlipCard = ({ event }: { event: ProgrammeEvent }) => {
             </p>
             <NewsletterSignupButton
               size="sm"
-              className="relative z-20 mt-6 w-fit max-w-full whitespace-nowrap"
+              className="relative z-20 mt-auto w-fit max-w-full self-center whitespace-nowrap"
               onOpen={() => setIsFlipped(true)}
             >
               Être informée de l’ouverture
             </NewsletterSignupButton>
-            <span className="mt-auto pt-6 text-sm font-bold text-white/70 lg:hidden">
-              Cliquez ou appuyez pour revenir
-            </span>
           </div>
           <button
             type="button"
