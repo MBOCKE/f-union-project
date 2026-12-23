@@ -114,7 +114,7 @@ Le cahier complet est transcrit dans [`CAHIER-DES-CHARGES.md`](./CAHIER-DES-CHAR
 Première mise en œuvre vérifiée dans le dépôt :
 
 - Accueil : CTA d'intérêt conservé, compte à rebours calé sur minuit à Douala (UTC+1), rendez-vous affichés aux dates confirmées, et chiffres/activités/intervenantes non validés retirés de la présentation 2027. Les pages programme affichent un état d'attente jusqu'à validation du contenu.
-- Chrome et contenus : description SEO de l'accueil, métadonnées des routes principales, CTA de pied de page et variantes de boutons cohérents avec la palette **provisoire**. Les trois variantes du logo 2027 reçues (couleur/blanc/noir) sont rangées sous `src/core/assets/brand/`; le header et le footer utilisent la version adaptée au contraste. Les logos partenaires restent explicitement présentés comme ceux de 2026.
+- Chrome et contenus : description SEO de l'accueil, métadonnées des routes principales, CTA de pied de page et variantes de boutons cohérents avec la palette **provisoire**. Les trois variantes du logo 2027 reçues (couleur/blanc/noir) sont rangées sous `src/core/assets/brand/`; le header et le footer utilisent la version adaptée au contraste. Les logos partenaires 2026 sont conservés dans la source mais ne doivent pas être rendus sur l'accueil 2027 avant la future archive.
 - Presse : page dédiée en français, état indisponible clair, plus de propositions de partenariat média non confirmées. La dernière génération a reçu une réponse Notion 401 `API token is invalid`; le jeton doit être réparé par l'équipe, sans le transmettre dans le dépôt ou le chat.
 - Formulaire d'intérêt : champs profil facultatif et consentement présents; parcours testé dans le navigateur sans envoyer de données à Web3Forms. Le formulaire s'arrête explicitement avec « Le formulaire n'est pas disponible » car `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` n'est pas disponible dans l'environnement de l'application testé.
 
@@ -127,3 +127,13 @@ Vérifications au 21 décembre : `npm run build` passe; ESLint ciblé sur les fi
 - Source de cadrage : PPTX court fourni par l'équipe, « F-UNION 2027 · SITE WEB — La roadmap en une page », 8 diapositives.
 - Sources complémentaires : cahier des charges fourni par l'équipe (16 diapositives); état de code vérifié le 21 décembre 2026.
 - Ce document ne remplace ni les textes validés, ni le planning détaillé, ni les décisions de conformité, ni les tests des services externes.
+
+## Arbitrages UI et contenus en attente
+
+- Les rendez-vous 2027 sont les cartes principales du programme : Paris le 20 mars, Coffee Talk le 13 mai, Summit à Douala les 14–15 mai. Le compte à rebours affiche jours, heures, minutes et secondes jusqu'à minuit à Douala (UTC+1), sans inventer une heure de début distincte.
+- Les photos de cartes réutilisées proviennent de l'édition 2026 et doivent être signalées comme images d'archives. Les copies et horaires 2026 ne doivent pas être présentés comme des faits 2027.
+- Les photos non vérifiées de la section « Pourquoi participer ? » ne sont pas rendues sur l'accueil tant que leur édition et leurs droits ne sont pas confirmés; les textes des cartes sont conservés.
+- Les tarifs restent en attente : ne pas afficher la section d'offres ni le résumé « tarifs bientôt » sur l'accueil, et ne pas activer d'achat.
+- Masquer la section intervenantes et les logos partenaires 2026 de l'accueil, ainsi que les liens de navigation vers les contenus détaillés non validés. Les routes `/speakers`, `/programme/jour2` et `/programme/jour3` restent accessibles avec un message neutre temporaire plutôt qu'un 404.
+- Le contenu détaillé des anciennes éditions reste conservé dans les sources de programme et d'intervenantes existantes et dans l'historique Git; ne pas le supprimer ni le rendre dans les pages 2027. Les droits des textes, photos et logos ainsi que les anciennes routes devront être inventoriés avant la future section « Éditions précédentes ».
+- Restaurer sur l'accueil les bénéfices bénévoles déjà partagés par les données de recrutement, mais indiquer que la campagne est close depuis le 31 octobre 2026. Ne pas annoncer de nouveaux postes sans date et statut confirmés.

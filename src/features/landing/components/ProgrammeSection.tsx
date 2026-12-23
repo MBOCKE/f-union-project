@@ -1,12 +1,28 @@
-import { Container } from "@/core/components/Container";
+"use client";
 
-const events = [
+import { useState } from "react";
+import { Container } from "@/core/components/Container";
+import day1 from "@/core/assets/day1.jpeg";
+import day2 from "@/core/assets/day2.jpeg";
+import day3 from "@/core/assets/day 3.jpeg";
+
+type ProgrammeEvent = {
+  title: string;
+  label: string;
+  date: string;
+  location: string;
+  details: string;
+  image: string;
+};
+
+const events: ProgrammeEvent[] = [
   {
     label: "Rencontre",
     title: "Paris",
     date: "20 mars 2027",
     location: "Paris",
     details: "Les informations pratiques seront communiquées prochainement.",
+    image: day1.src,
   },
   {
     label: "Coffee Talk",
@@ -14,6 +30,7 @@ const events = [
     date: "13 mai 2027",
     location: "Lieu à confirmer",
     details: "Les informations pratiques seront communiquées prochainement.",
+    image: day2.src,
   },
   {
     label: "F-UNION Africa Summit",
@@ -21,8 +38,81 @@ const events = [
     date: "14–15 mai 2027",
     location: "Douala, Cameroun",
     details: "Le programme détaillé sera publié après validation.",
+    image: day3.src,
   },
 ];
+
+const FlipCard = ({ event }: { event: ProgrammeEvent }) => {
+  const [isFlipped, setIsFlipped] = useState(false);
+
+  return (
+    <button
+      type="button"
+      aria-pressed={isFlipped}
+      aria-label={`${event.title}, ${event.date} — ${isFlipped ? "masquer" : "afficher"} les détails`}
+      onClick={() => setIsFlipped((flipped) => !flipped)}
+      className="group relative block h-[420px] w-full [perspective:2000px] focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-fu-pink sm:h-[460px]"
+    >
+      <div
+        className={`relative h-full w-full rounded-[2rem] [transform-style:preserve-3d] motion-reduce:transition-none ${isFlipped ? "[transform:rotateY(180deg)]" : ""} transition-transform duration-700 lg:group-hover:[transform:rotateY(180deg)]`}
+      >
+        <div
+          aria-hidden={isFlipped}
+          className="absolute inset-0 overflow-hidden rounded-[2rem] bg-fu-navy shadow-2xl [backface-visibility:hidden]"
+        >
+          <img
+            src={event.image}
+            alt=""
+            className="h-full w-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-black/20" />
+          <span className="absolute left-5 top-5 rounded-full bg-black/65 px-3 py-2 text-xs font-bold text-white backdrop-blur-sm">
+            Image d’archive · 2026
+          </span>
+          <div className="absolute inset-x-0 bottom-0 p-6 text-left sm:p-8">
+            <p className="text-sm font-bold uppercase tracking-[0.16em] text-white/80">
+              {event.date}
+            </p>
+            <h3 className="mt-2 text-3xl font-black leading-tight text-white sm:text-4xl">
+              {event.title}
+            </h3>
+          </div>
+        </div>
+
+        <div
+          aria-hidden={!isFlipped}
+          className="absolute inset-0 flex flex-col overflow-hidden rounded-[2rem] bg-fu-navy p-6 text-left text-white shadow-2xl [backface-visibility:hidden] [transform:rotateY(180deg)] sm:p-8"
+        >
+          <img
+            src={event.image}
+            alt=""
+            aria-hidden="true"
+            className="absolute inset-0 h-full w-full object-cover opacity-15"
+          />
+          <div className="absolute inset-0 bg-gradient-to-br from-fu-navy/95 to-fu-purple/90" />
+          <div className="relative flex h-full flex-col">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-white/70">
+              {event.label} · F-UNION 2027
+            </p>
+            <h3 className="mt-4 text-3xl font-black leading-tight sm:text-4xl">
+              {event.title}
+            </h3>
+            <p className="mt-3 text-xl font-bold text-[#D9C5FF]">{event.date}</p>
+            <p className="mt-2 text-sm font-medium text-white/85">
+              {event.location}
+            </p>
+            <p className="mt-6 text-base leading-7 text-white/90">
+              {event.details}
+            </p>
+            <span className="mt-auto pt-6 text-sm font-bold text-white/70">
+              Cliquez ou appuyez pour revenir
+            </span>
+          </div>
+        </div>
+      </div>
+    </button>
+  );
+};
 
 export const ProgrammeSection = () => (
   <section id="programme" className="bg-white">
@@ -35,29 +125,15 @@ export const ProgrammeSection = () => (
           Trois temps forts à Paris et à Douala. Les informations pratiques
           seront précisées au fur et à mesure de leur validation.
         </p>
+        <p className="mx-auto mt-4 max-w-3xl text-sm font-medium text-white/70">
+          Les photos présentées sont des images d’archives de l’édition 2026.
+        </p>
       </Container>
     </div>
 
     <Container className="grid gap-6 py-12 md:grid-cols-3 md:py-16">
       {events.map((event) => (
-        <article
-          key={event.label}
-          className="flex min-h-64 flex-col rounded-3xl border border-fu-purple/15 bg-fu-page p-7 shadow-sm"
-        >
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-fu-purple">
-            {event.label}
-          </p>
-          <h3 className="mt-4 text-2xl font-black text-fu-navy">
-            {event.title}
-          </h3>
-          <p className="mt-2 text-lg font-bold text-fu-pink">{event.date}</p>
-          <p className="mt-1 text-sm font-medium text-gray-700">
-            {event.location}
-          </p>
-          <p className="mt-auto pt-6 text-sm leading-6 text-gray-600">
-            {event.details}
-          </p>
-        </article>
+        <FlipCard key={event.label} event={event} />
       ))}
     </Container>
   </section>

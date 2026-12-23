@@ -8,11 +8,11 @@ export default function Page() {
           F-UNION Africa Summit 2027
         </p>
         <h1 className="mt-4 text-4xl font-black tracking-tight text-fu-navy md:text-6xl">
-          Intervenantes 2027
+          Cette page est temporairement masquée
         </h1>
         <p className="mt-6 text-lg leading-7 text-gray-700">
-          Les profils seront publiés après confirmation des intervenantes et
-          validation de leurs informations.
+          Les profils seront publiés ici après confirmation des intervenantes
+          et validation de leurs informations.
         </p>
       </Container>
     </main>

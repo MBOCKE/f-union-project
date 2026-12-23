@@ -1,10 +1,6 @@
 import { Container } from "@/core/components/Container";
 import { NewsletterSignupButton } from "@/features/newsletter/components/NewsletterSignupButton";
 import { WhyParticipateCard } from "./WhyParticipateCard";
-import participate1img from "@/core/assets/participateimg1.png"
-import participate2img from "@/core/assets/participateimg2.jpeg"
-import participate3img from "@/core/assets/participateimg3.jpeg"
-import participate4img from "@/core/assets/participateimg4.jpeg"
 
 export const MissionSection = () => {
   return (
@@ -21,7 +17,6 @@ export const MissionSection = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 xl:gap-6 items-stretch mt-12">
             <WhyParticipateCard
-              imageSrc={participate1img.src}
               title="Accéder à un réseau stratégique"
               description="Échangez avec des femmes leaders, entrepreneures et décideuses institutionnelles."
               icon={
@@ -34,7 +29,6 @@ export const MissionSection = () => {
               }
             />
             <WhyParticipateCard
-              imageSrc={participate2img.src}
               title="Monter en compétences concrètement"
               description="Prenez part aux échanges autour du leadership, de l’entrepreneuriat et de la transformation économique."
               icon={
@@ -45,7 +39,6 @@ export const MissionSection = () => {
               }
             />
             <WhyParticipateCard
-              imageSrc={participate3img.src}
               title="Gagner en visibilité là où tout se joue"
               description="Faites connaître vos idées et développez votre réseau au sein d’un rendez-vous panafricain."
               icon={
@@ -56,7 +49,6 @@ export const MissionSection = () => {
               }
             />
             <WhyParticipateCard
-              imageSrc={participate4img.src}
               title="Contribuer à la transformation de l’Afrique"
               description="La vision Next Africa 2035 ne se fera pas sans vous. En participant, vous devenez actrice du changement et du leadership féminin sur le continent."
               icon={
@@ -149,7 +141,7 @@ export const MissionSection = () => {
 
       {/* Bottom CTA */}
       <div className="text-center">
-        <NewsletterSignupButton className="inline-flex min-h-12 rounded-full border-none bg-fu-pink px-7 text-base font-bold text-white shadow-lg transition-all hover:bg-fu-pink-hover focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-fu-blue active:scale-95">
+        <NewsletterSignupButton variant="purple" className="w-full sm:w-auto">
           Être informée de l’ouverture
         </NewsletterSignupButton>
       </div>

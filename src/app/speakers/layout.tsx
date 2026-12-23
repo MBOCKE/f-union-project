@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Intervenantes et intervenants",
+  title: "Intervenantes 2027",
   description:
-    "Parcourez les profils des intervenantes et intervenants référencés par F-UNION.",
+    "La page des intervenantes du F-UNION Africa Summit 2027 est temporairement indisponible.",
 };
 
 export default function SpeakersLayout({

@@ -1,6 +1,15 @@
-import Link from "next/link";
+import { CheckCircle2 } from "lucide-react";
+import { Button } from "@/core/components/Button";
 import { Container } from "@/core/components/Container";
+import { sharedBenefits } from "@/features/recruitment/constants/roles";
+import { getRecruitmentDeadline } from "@/features/recruitment/constants/recruitment";
 import dotMap from "@/core/assets/Dot Map.png";
+
+const deadlineLabel = new Intl.DateTimeFormat("fr-FR", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+}).format(getRecruitmentDeadline());
 
 export const RecruitmentSection = () => {
   return (
@@ -24,13 +33,33 @@ export const RecruitmentSection = () => {
         </Container>
       </div>
 
-      <Container className="pt-16 pb-16">
-        <div className="mt-12 flex justify-center">
-          <Link href="/recrutement" prefetch={false}>
-            <span className="bg-[#2d0a54] text-white px-10 py-3 rounded-full font-bold text-sm tracking-wide shadow-lg hover:bg-[#40157a] transition-colors inline-flex items-center justify-center">
-              Découvrir les missions
-            </span>
-          </Link>
+      <Container className="py-12 md:py-16">
+        <h3 className="text-center text-2xl font-black text-summit-dark md:text-3xl">
+          Une mission utile, une expérience qui compte.
+        </h3>
+
+        <div className="mt-8 grid items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {sharedBenefits.map((benefit) => (
+            <article
+              key={benefit}
+              className="rounded-2xl border border-[#eadff9] bg-white p-6"
+            >
+              <CheckCircle2 aria-hidden="true" className="h-7 w-7 text-[#845ec2]" />
+              <p className="mt-4 font-bold leading-relaxed text-summit-dark">
+                {benefit}
+              </p>
+            </article>
+          ))}
+        </div>
+
+        <div className="mt-8 flex flex-col items-center gap-4 text-center">
+          <p role="status" className="max-w-2xl text-sm font-medium text-gray-600">
+            La campagne actuelle est clôturée depuis le {deadlineLabel}. Aucune
+            nouvelle campagne de recrutement n&apos;est ouverte pour le moment.
+          </p>
+          <Button href="/recrutement" variant="navy">
+            Consulter les missions
+          </Button>
         </div>
       </Container>
     </section>

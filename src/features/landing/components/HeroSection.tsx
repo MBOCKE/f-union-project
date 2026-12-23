@@ -4,7 +4,6 @@ import { Container } from "@/core/components/Container";
 import heroImage from "@/core/assets/heroImage.png"
 import doualaLogo from "@/core/assets/doualaLogo.png"
 import dateLogo from "@/core/assets/dateLogo.png"
-import passLogo from "@/core/assets/passLogo.png"
 import { NewsletterSignupButton } from "@/features/newsletter/components/NewsletterSignupButton";
 
 
@@ -23,9 +22,26 @@ export const HeroSection = () => {
   const summitEnd = Date.UTC(2027, 4, 15, 23);
   const isSummitLive =
     currentTime !== null && currentTime >= summitStart && currentTime < summitEnd;
-  const countdownDays =
+  const countdownParts =
     currentTime !== null && currentTime < summitStart
-      ? Math.ceil((summitStart - currentTime) / (1000 * 60 * 60 * 24))
+      ? [
+          {
+            label: "jours",
+            value: Math.floor((summitStart - currentTime) / 86_400_000),
+          },
+          {
+            label: "heures",
+            value: Math.floor(((summitStart - currentTime) % 86_400_000) / 3_600_000),
+          },
+          {
+            label: "minutes",
+            value: Math.floor(((summitStart - currentTime) % 3_600_000) / 60_000),
+          },
+          {
+            label: "secondes",
+            value: Math.floor(((summitStart - currentTime) % 60_000) / 1000),
+          },
+        ]
       : null;
 
   return (
@@ -60,17 +76,37 @@ export const HeroSection = () => {
             <span className="text-[#b39ddb] font-bold">féminin.</span>
           </p>
 
-          <div className="mb-8" aria-live="polite">
+          <div className="mb-8">
             {isSummitLive ? (
-              <span className="inline-flex min-h-11 items-center gap-2 rounded-full bg-fu-pink px-5 text-sm font-bold uppercase tracking-wider text-white">
+              <span role="status" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-fu-pink px-5 text-sm font-bold uppercase tracking-wider text-white">
                 <span className="h-2 w-2 animate-pulse rounded-full bg-white" />
                 En direct
               </span>
-            ) : countdownDays !== null ? (
-              <p className="text-sm font-bold uppercase tracking-[0.16em] text-white/90">
-                Le Summit commence dans{" "}
-                <span className="text-[#D9C5FF]">{countdownDays} jours</span>
-              </p>
+            ) : countdownParts ? (
+              <div>
+                <p className="text-sm font-bold uppercase tracking-[0.16em] text-white/90">
+                  Le Summit commence dans
+                </p>
+                <div
+                  role="timer"
+                  aria-label="Compte à rebours avant le début du Summit"
+                  className="mt-3 grid max-w-lg grid-cols-4 gap-2 sm:gap-3"
+                >
+                  {countdownParts.map(({ label, value }) => (
+                    <div
+                      key={label}
+                      className="min-w-0 rounded-xl border border-white/15 bg-white/10 px-2 py-2 text-center backdrop-blur-sm sm:px-3"
+                    >
+                      <div className="text-xl font-black tabular-nums text-[#D9C5FF] sm:text-3xl">
+                        {String(value).padStart(2, "0")}
+                      </div>
+                      <div className="text-[10px] font-bold uppercase tracking-wide text-white/75 sm:text-xs">
+                        {label}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
             ) : null}
           </div>
 
@@ -79,7 +115,7 @@ export const HeroSection = () => {
 
 
       <Container className="relative z-20 mt-auto">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-white items-center">
+        <div className="grid grid-cols-2 gap-6 text-white md:grid-cols-3">
 
           {/* Location */}
           <div className="flex items-center gap-4">
@@ -103,19 +139,8 @@ export const HeroSection = () => {
             </div>
           </div>
 
-          {/* Price Info */}
-          <div className="flex items-center gap-4">
-            <div className="w-8 h-8 flex items-center justify-center shrink-0">
-              <img src={passLogo.src} alt="passLogo" className="w-full h-full object-cover" />
-            </div>
-            <div className="font-bold text-sm md:text-lg leading-tight">
-              Tarifs 2027 :<br />
-              bientôt
-            </div>
-          </div>
-
-          <div className="flex items-center justify-start md:justify-end">
-            <NewsletterSignupButton className="inline-flex min-h-12 w-full items-center justify-center whitespace-nowrap rounded-full bg-fu-pink px-7 text-base font-bold text-white shadow-md transition-all hover:bg-fu-pink-hover focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-fu-blue active:scale-95 sm:w-auto">
+          <div className="col-span-2 flex items-center justify-center md:col-span-1 md:justify-end">
+            <NewsletterSignupButton variant="purple" className="w-full md:w-auto">
               Être informée de l’ouverture
             </NewsletterSignupButton>
           </div>

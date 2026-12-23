@@ -1,11 +1,12 @@
 import React from 'react';
 import Link from 'next/link';
 
-type ButtonVariant = 'purple' | 'blue' | 'red' | 'white' | 'outline' | 'navy';
+export type ButtonVariant = 'purple' | 'blue' | 'red' | 'white' | 'outline' | 'navy';
+export type ButtonSize = 'sm' | 'md' | 'lg';
 
 type ButtonSharedProps = {
   variant?: ButtonVariant;
-  size?: 'sm' | 'md' | 'lg';
+  size?: ButtonSize;
   className?: string;
   children?: React.ReactNode;
 };
@@ -22,6 +23,37 @@ type NativeButtonProps = ButtonSharedProps &
 
 type ButtonProps = ButtonLinkProps | NativeButtonProps;
 
+type ButtonClassNameOptions = {
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+  className?: string;
+};
+
+const baseStyles =
+  "inline-flex min-h-11 items-center justify-center rounded-full text-center leading-snug whitespace-normal font-bold transition-all active:scale-95 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-fu-blue disabled:cursor-not-allowed disabled:border-transparent disabled:bg-gray-300 disabled:text-gray-600 disabled:opacity-100 disabled:hover:bg-gray-300 disabled:hover:text-gray-600";
+
+const variants: Record<ButtonVariant, string> = {
+  purple: "bg-fu-pink text-white hover:bg-fu-pink-hover",
+  blue: "border-2 border-fu-pink bg-white text-fu-pink hover:bg-[#FDE6F2]",
+  red: "bg-summit-red text-white hover:bg-opacity-90",
+  white: "bg-white text-fu-pink hover:bg-[#FDE6F2]",
+  outline: "border-2 border-white text-white hover:bg-white hover:text-fu-pink",
+  navy: "bg-fu-navy text-white hover:bg-fu-purple",
+};
+
+const sizes: Record<ButtonSize, string> = {
+  sm: "px-4 py-1.5 text-sm",
+  md: "min-h-12 px-7 py-2.5 text-base",
+  lg: "min-h-12 px-7 py-3 text-base",
+};
+
+export const getButtonClassName = ({
+  variant = 'purple',
+  size = 'md',
+  className = '',
+}: ButtonClassNameOptions = {}) =>
+  `${baseStyles} ${variants[variant]} ${sizes[size]} ${className}`.trim();
+
 export const Button = (props: ButtonProps) => {
   const {
     children,
@@ -30,24 +62,7 @@ export const Button = (props: ButtonProps) => {
     className = '',
   } = props;
 
-  const baseStyles = "inline-flex min-h-12 items-center justify-center rounded-full font-bold transition-all active:scale-95 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-fu-blue disabled:cursor-not-allowed disabled:opacity-60";
-
-  const variants: Record<ButtonVariant, string> = {
-    purple: "bg-fu-pink text-white hover:bg-fu-pink-hover",
-    blue: "border-2 border-fu-pink bg-white text-fu-pink hover:bg-[#FDE6F2]",
-    red: "bg-summit-red text-white hover:bg-opacity-90",
-    white: "bg-white text-fu-pink hover:bg-[#FDE6F2]",
-    outline: "border-2 border-white text-white hover:bg-white hover:text-fu-pink",
-    navy: "bg-fu-navy text-white hover:bg-fu-purple",
-  };
-
-  const sizes = {
-    sm: "min-h-11 px-4 py-1.5 text-sm",
-    md: "px-7 py-2.5 text-base",
-    lg: "px-7 py-3 text-base",
-  };
-
-  const combinedClassName = `${baseStyles} ${variants[variant]} ${sizes[size]} ${className}`;
+  const combinedClassName = getButtonClassName({ variant, size, className });
 
   if ("href" in props && props.href !== undefined) {
     const {
